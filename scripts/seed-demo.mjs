@@ -63,10 +63,12 @@ try {
   await client.query('UPDATE "ProductoMadera" SET cantidad = cantidad - 10 WHERE id = $1', [robleId]);
 
   // --- Gastos ---
+  // La categoría guarda el nombre de la CategoriaGasto (sembradas por la
+  // migración 20260708000000_add_categoria_gasto).
   await client.query(
     `INSERT INTO "Gasto" (id, categoria, descripcion, monto)
-     VALUES ($1,'insumos','Aceite y afilado de sierra',45000),
-            ($2,'personal','Jornal de corte (2 días)',90000)`,
+     VALUES ($1,'Insumos de máquinas','Aceite y afilado de sierra',45000),
+            ($2,'Personal temporal','Jornal de corte (2 días)',90000)`,
     [randomUUID(), randomUUID()],
   );
 

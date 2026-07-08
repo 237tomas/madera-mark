@@ -42,3 +42,8 @@ export type VentaItem = Prisma.VentaItemModel
  * 
  */
 export type Gasto = Prisma.GastoModel
+/**
+ * Model CategoriaGasto
+ * 
+ */
+export type CategoriaGasto = Prisma.CategoriaGastoModel

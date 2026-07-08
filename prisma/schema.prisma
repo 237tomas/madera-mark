@@ -72,7 +72,8 @@ model VentaItem {
   @@index([productoId])
 }
 
-// Gasto del negocio. `categoria`: "insumos" | "personal".
+// Gasto del negocio. `categoria` guarda el NOMBRE de la categoría (ver
+// CategoriaGasto); las categorías son datos editables, no una lista fija.
 model Gasto {
   id          String   @id @default(cuid())
   categoria   String
@@ -81,4 +82,12 @@ model Gasto {
   createdAt   DateTime @default(now())
 
   @@index([createdAt])
+}
+
+// Categoría de gasto. Editable: se pueden agregar nuevas desde el formulario
+// de gastos (antes estaban fijas en el código). `nombre` es único.
+model CategoriaGasto {
+  id        String   @id @default(cuid())
+  nombre    String   @unique
+  createdAt DateTime @default(now())
 }

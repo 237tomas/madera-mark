@@ -241,17 +241,17 @@ export function VentaForm({ clientes, productos: productosIniciales }: VentaForm
           {lineasCalculadas.map(({ linea, producto, subtotal, excedeStock }, index) => (
             <div
               key={linea.key}
-              className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm"
+              className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
             >
               <div className="mb-3 flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wide text-zinc-400">
+                <span className="text-xs font-semibold uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
                   Línea {index + 1}
                 </span>
                 <button
                   type="button"
                   onClick={() => quitarLinea(linea.key)}
                   disabled={lineas.length === 1}
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold text-zinc-500 transition hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-zinc-500"
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold text-zinc-500 transition hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-zinc-500 dark:text-zinc-400 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
                 >
                   <TrashIcon /> Quitar
                 </button>
@@ -259,7 +259,7 @@ export function VentaForm({ clientes, productos: productosIniciales }: VentaForm
 
               <div className="grid gap-3 sm:grid-cols-12">
                 <div className="grid gap-1.5 sm:col-span-6">
-                  <label className="text-xs font-medium text-zinc-500">Producto</label>
+                  <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Producto</label>
                   <div className="flex gap-2">
                     <select
                       value={linea.productoId}
@@ -279,24 +279,24 @@ export function VentaForm({ clientes, productos: productosIniciales }: VentaForm
                       type="button"
                       onClick={() => abrirModal(linea.key)}
                       title="Crear producto nuevo"
-                      className="inline-flex h-11 shrink-0 items-center gap-1 rounded-xl border border-amber-300 bg-amber-50 px-3 text-xs font-semibold text-amber-800 shadow-sm transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-100"
+                      className="inline-flex h-11 shrink-0 items-center gap-1 rounded-xl border border-orange-300 bg-orange-50 px-3 text-xs font-semibold text-orange-800 shadow-sm transition hover:bg-orange-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-100 dark:border-orange-900/60 dark:bg-orange-950/40 dark:text-orange-300 dark:hover:bg-orange-950/70"
                     >
                       <PlusIcon /> Nuevo
                     </button>
                   </div>
                   {excedeStock && producto ? (
-                    <span className="text-xs font-medium text-rose-600">
+                    <span className="text-xs font-medium text-rose-600 dark:text-rose-400">
                       Solo hay {producto.cantidad} disponibles.
                     </span>
                   ) : producto ? (
-                    <span className="text-xs text-zinc-400">
+                    <span className="text-xs text-zinc-400 dark:text-zinc-500">
                       Stock disponible: {producto.cantidad}
                     </span>
                   ) : null}
                 </div>
 
                 <div className="grid gap-1.5 sm:col-span-2">
-                  <label className="text-xs font-medium text-zinc-500">Cantidad</label>
+                  <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Cantidad</label>
                   <input
                     type="number"
                     min="1"
@@ -310,7 +310,7 @@ export function VentaForm({ clientes, productos: productosIniciales }: VentaForm
                 </div>
 
                 <div className="grid gap-1.5 sm:col-span-2">
-                  <label className="text-xs font-medium text-zinc-500">Precio unit.</label>
+                  <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Precio unit.</label>
                   <input
                     type="number"
                     min="1"
@@ -324,8 +324,8 @@ export function VentaForm({ clientes, productos: productosIniciales }: VentaForm
                 </div>
 
                 <div className="grid gap-1.5 sm:col-span-2">
-                  <label className="text-xs font-medium text-zinc-500">Subtotal</label>
-                  <div className="flex h-11 items-center justify-end rounded-xl bg-stone-50 px-3 text-sm font-semibold text-zinc-900">
+                  <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Subtotal</label>
+                  <div className="flex h-11 items-center justify-end rounded-xl bg-stone-50 px-3 text-sm font-semibold text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
                     {formatCLP(subtotal)}
                   </div>
                 </div>
@@ -334,16 +334,16 @@ export function VentaForm({ clientes, productos: productosIniciales }: VentaForm
           ))}
 
           {productos.length === 0 ? (
-            <p className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <p className="rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm text-orange-900 dark:border-orange-900/60 dark:bg-orange-950/30 dark:text-orange-200">
               No hay productos con stock activo. Usa <strong>＋ Nuevo</strong> para crear uno
               sin salir de la venta.
             </p>
           ) : null}
         </div>
 
-        <div className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-sm font-semibold text-amber-900">Total de la venta</span>
-          <span className="text-3xl font-bold tracking-tight text-amber-950">
+        <div className="flex flex-col gap-3 rounded-2xl border border-orange-200 bg-orange-50 p-5 sm:flex-row sm:items-center sm:justify-between dark:border-orange-900/60 dark:bg-orange-950/30">
+          <span className="text-sm font-semibold text-orange-900 dark:text-orange-200">Total de la venta</span>
+          <span className="text-3xl font-bold tracking-tight text-orange-950 dark:text-orange-100">
             {formatCLP(total)}
           </span>
         </div>
@@ -365,16 +365,16 @@ export function VentaForm({ clientes, productos: productosIniciales }: VentaForm
             if (event.target === event.currentTarget) cerrarModal();
           }}
         >
-          <div className="w-full max-w-lg rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl shadow-zinc-900/20 sm:p-7">
+          <div className="w-full max-w-lg rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl shadow-zinc-900/20 sm:p-7 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/50">
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-700 dark:text-orange-400">
                   Inventario
                 </p>
-                <h3 className="mt-1 text-xl font-bold tracking-tight text-zinc-900">
+                <h3 className="mt-1 text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
                   Crear producto nuevo
                 </h3>
-                <p className="mt-1 text-sm text-zinc-500">
+                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
                   Se guarda en el stock y queda seleccionado en esta línea.
                 </p>
               </div>
@@ -382,14 +382,14 @@ export function VentaForm({ clientes, productos: productosIniciales }: VentaForm
                 type="button"
                 onClick={cerrarModal}
                 aria-label="Cerrar"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-zinc-100"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
               >
                 <CloseIcon />
               </button>
             </div>
 
             {modalError ? (
-              <p className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+              <p className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300">
                 {modalError}
               </p>
             ) : null}

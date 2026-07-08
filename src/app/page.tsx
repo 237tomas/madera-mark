@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { requireAdmin } from "@/lib/admin-auth";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { btnGhost, eyebrow, pageShell } from "@/lib/ui";
 import { cerrarSesion } from "./logout/actions";
 
@@ -55,22 +56,25 @@ export default async function Home() {
 
   return (
     <div className={`${pageShell} flex items-center justify-center`}>
-      <main className="w-full max-w-3xl rounded-3xl border border-stone-200 bg-white p-6 shadow-sm shadow-stone-200/50 sm:p-8">
+      <main className="w-full max-w-3xl rounded-3xl border border-stone-200 bg-white p-6 shadow-sm shadow-stone-200/50 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/30">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className={eyebrow}>Madera-Mark</p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
               Panel del aserradero
             </h1>
-            <p className="mt-1.5 text-sm text-zinc-500">
+            <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
               Gestiona stock, ventas y gastos, y revisa el resumen del mes.
             </p>
           </div>
-          <form action={cerrarSesion}>
-            <button type="submit" className={`${btnGhost} h-10 px-4`}>
-              Cerrar sesión
-            </button>
-          </form>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <form action={cerrarSesion}>
+              <button type="submit" className={`${btnGhost} h-10 px-4`}>
+                Cerrar sesión
+              </button>
+            </form>
+          </div>
         </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -80,24 +84,24 @@ export default async function Home() {
               href={seccion.href}
               className={`group flex items-start gap-4 rounded-3xl border p-5 shadow-sm transition focus-visible:outline-none focus-visible:ring-4 ${
                 seccion.destacado
-                  ? "border-amber-200 bg-amber-50 hover:border-amber-300 hover:bg-amber-100 focus-visible:ring-amber-200"
-                  : "border-stone-200 bg-white hover:border-stone-300 hover:bg-stone-50 focus-visible:ring-stone-200"
+                  ? "border-orange-200 bg-orange-50 hover:border-orange-300 hover:bg-orange-100 focus-visible:ring-orange-200 dark:border-orange-900/50 dark:bg-orange-950/30 dark:hover:border-orange-800 dark:hover:bg-orange-950/50"
+                  : "border-stone-200 bg-white hover:border-stone-300 hover:bg-stone-50 focus-visible:ring-stone-200 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
               }`}
             >
               <span
                 className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
                   seccion.destacado
-                    ? "bg-amber-600 text-white"
-                    : "bg-stone-100 text-amber-700 group-hover:bg-white"
+                    ? "bg-orange-600 text-white"
+                    : "bg-stone-100 text-orange-700 group-hover:bg-white dark:bg-zinc-800 dark:text-orange-400 dark:group-hover:bg-zinc-700"
                 }`}
               >
                 {seccion.icon}
               </span>
               <span className="min-w-0">
-                <span className="block text-lg font-semibold tracking-tight text-zinc-900">
+                <span className="block text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
                   {seccion.titulo}
                 </span>
-                <span className="mt-0.5 block text-sm text-zinc-600">
+                <span className="mt-0.5 block text-sm text-zinc-600 dark:text-zinc-400">
                   {seccion.descripcion}
                 </span>
               </span>

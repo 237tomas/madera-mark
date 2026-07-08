@@ -36,7 +36,11 @@ const editarProductoSchema = productoBaseSchema.extend({
 
 const ajusteSchema = z.object({
   id: z.string().trim().min(1),
-  delta: z.coerce.number().int("El ajuste debe ser un número entero."),
+  // Cantidad final: reemplaza directamente el stock actual (no es un delta).
+  cantidad: z.coerce
+    .number()
+    .int("La cantidad debe ser un número entero.")
+    .nonnegative("La cantidad no puede ser negativa."),
 });
 
 const estadoSchema = z.object({
@@ -107,7 +111,7 @@ export async function ajustarCantidad(formData: FormData) {
 
   const parsed = ajusteSchema.safeParse({
     id: formData.get("id"),
-    delta: formData.get("delta"),
+    cantidad: formData.get("cantidad"),
   });
 
   if (!parsed.success) {
@@ -115,17 +119,12 @@ export async function ajustarCantidad(formData: FormData) {
   }
 
   try {
-    const producto = await prisma.productoMadera.findUnique({
-      where: { id: parsed.data.id },
-      select: { cantidad: true },
-    });
-
-    // El stock nunca queda negativo (corrección a la baja acotada en 0).
-    // Si el producto no existe, el update lanza y cae al catch.
-    const siguiente = Math.max(0, (producto?.cantidad ?? 0) + parsed.data.delta);
+    // Reemplazo directo: la cantidad ingresada pasa a ser el stock actual (no
+    // se suma ni resta). La validación ya impide valores negativos. Si el
+    // producto no existe, el update lanza y cae al catch.
     await prisma.productoMadera.update({
       where: { id: parsed.data.id },
-      data: { cantidad: siguiente },
+      data: { cantidad: parsed.data.cantidad },
     });
   } catch {
     redirect("/stock?error=ajuste");

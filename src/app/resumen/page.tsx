@@ -104,7 +104,7 @@ export default async function ResumenPage({ searchParams }: ResumenPageProps) {
       <main className={`mx-auto w-full max-w-5xl ${card} p-6 sm:p-8`}>
         <PageHeader title="Resumen del mes" subtitle={nombreMes(year, month)} />
 
-        <form className="mb-6 flex flex-wrap items-end gap-3 rounded-3xl border border-stone-200 bg-stone-50/60 p-5">
+        <form className="mb-6 flex flex-wrap items-end gap-3 rounded-3xl border border-stone-200 bg-stone-50/60 p-5 dark:border-zinc-800 dark:bg-zinc-800/30">
           <div className="grid gap-2">
             <label htmlFor="month" className={fieldLabel}>
               Mes
@@ -114,7 +114,7 @@ export default async function ResumenPage({ searchParams }: ResumenPageProps) {
               name="month"
               type="month"
               defaultValue={monthValue}
-              className="h-11 rounded-xl border border-zinc-300 bg-white px-3.5 text-sm text-zinc-900 shadow-sm outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100"
+              className="h-11 rounded-xl border border-zinc-300 bg-white px-3.5 text-sm text-zinc-900 shadow-sm outline-none transition focus:border-orange-500 focus:ring-4 focus:ring-orange-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:focus:ring-orange-900/40"
             />
           </div>
           <button type="submit" className={btnGhost}>
@@ -123,45 +123,45 @@ export default async function ResumenPage({ searchParams }: ResumenPageProps) {
         </form>
 
         <section className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-6">
-            <p className="text-sm font-semibold text-emerald-800">
+          <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-6 dark:border-emerald-900 dark:bg-emerald-950/30">
+            <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
               Ganancia (ventas del mes)
             </p>
-            <p className="mt-2 text-4xl font-bold tracking-tight text-emerald-950">
+            <p className="mt-2 text-4xl font-bold tracking-tight text-emerald-950 dark:text-emerald-100">
               {formatCLP(ganancia)}
             </p>
-            <p className="mt-2 text-xs text-emerald-700">
+            <p className="mt-2 text-xs text-emerald-700 dark:text-emerald-400">
               Suma de las {ingresos.cantidad} venta(s) del mes. Los gastos se muestran
               aparte y no se restan.
             </p>
           </div>
-          <div className="rounded-3xl border border-rose-200 bg-rose-50 p-6">
-            <p className="text-sm font-semibold text-rose-800">Gastos del mes</p>
-            <p className="mt-2 text-4xl font-bold tracking-tight text-rose-950">
+          <div className="rounded-3xl border border-rose-200 bg-rose-50 p-6 dark:border-rose-900 dark:bg-rose-950/30">
+            <p className="text-sm font-semibold text-rose-800 dark:text-rose-300">Gastos del mes</p>
+            <p className="mt-2 text-4xl font-bold tracking-tight text-rose-950 dark:text-rose-100">
               {formatCLP(egresos.total)}
             </p>
-            <p className="mt-2 text-xs text-rose-700">
+            <p className="mt-2 text-xs text-rose-700 dark:text-rose-400">
               {egresos.cantidad} gasto(s) registrado(s) en el mes.
             </p>
           </div>
         </section>
 
         <section className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-3xl border border-stone-200 bg-stone-50/70 p-6">
-            <p className="text-sm font-semibold text-zinc-700">Unidades en stock</p>
-            <p className="mt-2 text-4xl font-bold tracking-tight text-zinc-900">
+          <div className="rounded-3xl border border-stone-200 bg-stone-50/70 p-6 dark:border-zinc-800 dark:bg-zinc-800/30">
+            <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">Unidades en stock</p>
+            <p className="mt-2 text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
               {unidadesEnStock}
             </p>
-            <p className="mt-2 text-xs text-zinc-500">
+            <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
               Total disponible en productos activos (stock actual, no del mes).
             </p>
           </div>
-          <div className="rounded-3xl border border-stone-200 bg-stone-50/70 p-6">
-            <p className="text-sm font-semibold text-zinc-700">Valor del inventario</p>
-            <p className="mt-2 text-4xl font-bold tracking-tight text-zinc-900">
+          <div className="rounded-3xl border border-stone-200 bg-stone-50/70 p-6 dark:border-zinc-800 dark:bg-zinc-800/30">
+            <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">Valor del inventario</p>
+            <p className="mt-2 text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
               {formatCLP(valorInventario)}
             </p>
-            <p className="mt-2 text-xs text-zinc-500">
+            <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
               Unidades disponibles por su precio unitario de referencia.
             </p>
           </div>

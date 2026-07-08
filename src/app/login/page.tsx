@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { btnPrimary, eyebrow, fieldLabel, input, pageShell } from "@/lib/ui";
 import { iniciarSesion } from "./actions";
 
@@ -36,8 +37,11 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
   return (
     <div className={`${pageShell} flex items-center justify-center`}>
-      <main className="w-full max-w-md rounded-3xl border border-stone-200 bg-white p-6 shadow-sm shadow-stone-200/50 sm:p-8">
-        <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-600 text-white shadow-sm">
+      <div className="fixed right-4 top-4">
+        <ThemeToggle />
+      </div>
+      <main className="w-full max-w-md rounded-3xl border border-stone-200 bg-white p-6 shadow-sm shadow-stone-200/50 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/30">
+        <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-600 text-white shadow-sm">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -54,15 +58,15 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           </svg>
         </span>
         <p className={eyebrow}>Madera-Mark</p>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
           Acceso administrador
         </h1>
-        <p className="mt-1.5 text-sm text-zinc-500">
+        <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
           Ingresa la contraseña para gestionar el aserradero.
         </p>
 
         {errorMessage ? (
-          <p className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+          <p className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300">
             {errorMessage}
           </p>
         ) : null}

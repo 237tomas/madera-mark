@@ -55,13 +55,13 @@ export default async function NuevoProductoPage({
         />
 
         {successMessage ? (
-          <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+          <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">
             {successMessage}
           </p>
         ) : null}
 
         {errorMessage ? (
-          <p className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+          <p className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300">
             {errorMessage}
           </p>
         ) : null}
@@ -160,13 +160,13 @@ export default async function NuevoProductoPage({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3">
+          <div className="flex items-center gap-3 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-800/40">
             <input
               id="activo"
               name="activo"
               type="checkbox"
               defaultChecked
-              className="h-4 w-4 rounded border-zinc-300 text-amber-700 focus:ring-amber-200"
+              className="h-4 w-4 rounded border-zinc-300 text-orange-700 focus:ring-orange-200 dark:border-zinc-600 dark:bg-zinc-800"
             />
             <label htmlFor="activo" className={fieldLabel}>
               Producto activo (disponible para vender)

@@ -55,7 +55,8 @@ export const ModelName = {
   ProductoMadera: 'ProductoMadera',
   Venta: 'Venta',
   VentaItem: 'VentaItem',
-  Gasto: 'Gasto'
+  Gasto: 'Gasto',
+  CategoriaGasto: 'CategoriaGasto'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -135,6 +136,15 @@ export const GastoScalarFieldEnum = {
 } as const
 
 export type GastoScalarFieldEnum = (typeof GastoScalarFieldEnum)[keyof typeof GastoScalarFieldEnum]
+
+
+export const CategoriaGastoScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  createdAt: 'createdAt'
+} as const
+
+export type CategoriaGastoScalarFieldEnum = (typeof CategoriaGastoScalarFieldEnum)[keyof typeof CategoriaGastoScalarFieldEnum]
 
 
 export const SortOrder = {

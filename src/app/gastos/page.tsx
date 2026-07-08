@@ -12,7 +12,8 @@ import {
   pageShell,
   sectionTitle,
 } from "@/lib/ui";
-import { crearGasto } from "./actions";
+import { crearGasto, type CategoriaGastoOption } from "./actions";
+import { CategoriaField } from "./categoria-field";
 
 export const metadata: Metadata = {
   title: "Gastos",
@@ -25,10 +26,19 @@ type GastosPageProps = {
   searchParams: Promise<{ ok?: string; error?: string }>;
 };
 
+// Etiquetas para gastos antiguos que guardaron la categoría como slug
+// ("insumos"/"personal"); las categorías nuevas ya guardan su nombre.
 const ETIQUETA_CATEGORIA: Record<string, string> = {
   insumos: "Insumos de máquinas",
   personal: "Personal temporal",
 };
+
+// Categorías por defecto para cuando no hay base de datos configurada (dev):
+// mantienen el formulario usable aunque no se puedan persistir cambios.
+const CATEGORIAS_FALLBACK: CategoriaGastoOption[] = [
+  { id: "insumos", nombre: "Insumos de máquinas" },
+  { id: "personal", nombre: "Personal temporal" },
+];
 
 function getMessage(
   ok: string | undefined,
@@ -51,6 +61,13 @@ export default async function GastosPage({ searchParams }: GastosPageProps) {
   const gastos = isDatabaseConfigured
     ? await prisma.gasto.findMany({ orderBy: { createdAt: "desc" }, take: 100 })
     : [];
+  const categoriasDb: CategoriaGastoOption[] = isDatabaseConfigured
+    ? await prisma.categoriaGasto.findMany({
+        orderBy: { nombre: "asc" },
+        select: { id: true, nombre: true },
+      })
+    : [];
+  const categorias = categoriasDb.length > 0 ? categoriasDb : CATEGORIAS_FALLBACK;
 
   return (
     <div className={pageShell}>
@@ -64,26 +81,18 @@ export default async function GastosPage({ searchParams }: GastosPageProps) {
           <p
             className={`mb-5 rounded-xl px-4 py-3 text-sm font-medium ${
               message.kind === "ok"
-                ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
-                : "border border-rose-200 bg-rose-50 text-rose-700"
+                ? "border border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
+                : "border border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"
             }`}
           >
             {message.text}
           </p>
         ) : null}
 
-        <section className="rounded-3xl border border-stone-200 bg-stone-50/60 p-5 sm:p-7">
+        <section className="rounded-3xl border border-stone-200 bg-stone-50/60 p-5 sm:p-7 dark:border-zinc-800 dark:bg-zinc-800/30">
           <h2 className={sectionTitle}>Nuevo gasto</h2>
           <form action={crearGasto} className="mt-5 grid gap-5 sm:grid-cols-2">
-            <div className="grid gap-2">
-              <label htmlFor="categoria" className={fieldLabel}>
-                Categoría
-              </label>
-              <select id="categoria" name="categoria" className={inputClass} required>
-                <option value="insumos">Insumos de máquinas</option>
-                <option value="personal">Personal temporal</option>
-              </select>
-            </div>
+            <CategoriaField categorias={categorias} />
             <div className="grid gap-2">
               <label htmlFor="monto" className={fieldLabel}>
                 Monto (CLP)
@@ -120,47 +129,50 @@ export default async function GastosPage({ searchParams }: GastosPageProps) {
           </form>
         </section>
 
-        <section className="mt-6 rounded-3xl border border-stone-200 bg-white p-5 sm:p-7">
+        <section className="mt-6 rounded-3xl border border-stone-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
           <h2 className={`mb-4 ${sectionTitle}`}>Gastos registrados</h2>
 
           {gastos.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-5 py-8 text-center text-sm text-zinc-500">
+            <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-5 py-8 text-center text-sm text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800/40 dark:text-zinc-400">
               Aún no hay gastos registrados.
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-zinc-200">
-              <table className="min-w-full divide-y divide-zinc-200">
-                <thead className="bg-zinc-50">
+            <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <table className="min-w-full divide-y divide-zinc-200 dark:divide-zinc-800">
+                <thead className="bg-zinc-50 dark:bg-zinc-800/50">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
+                    <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                       Fecha
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
+                    <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                       Categoría
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
+                    <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                       Descripción
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-zinc-500">
+                    <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                       Monto
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-100 bg-white">
+                <tbody className="divide-y divide-zinc-100 bg-white dark:divide-zinc-800 dark:bg-zinc-900">
                   {gastos.map((gasto) => (
-                    <tr key={gasto.id} className="transition hover:bg-stone-50/60">
-                      <td className="whitespace-nowrap px-4 py-3 text-sm text-zinc-700">
+                    <tr
+                      key={gasto.id}
+                      className="transition hover:bg-stone-50/60 dark:hover:bg-zinc-800/40"
+                    >
+                      <td className="whitespace-nowrap px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">
                         {formatFechaChile(gasto.createdAt)}
                       </td>
                       <td className="px-4 py-3 text-sm">
-                        <span className="inline-flex rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-zinc-700">
+                        <span className="inline-flex rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
                           {ETIQUETA_CATEGORIA[gasto.categoria] ?? gasto.categoria}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-sm text-zinc-800">
+                      <td className="px-4 py-3 text-sm text-zinc-800 dark:text-zinc-200">
                         {gasto.descripcion}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-right text-sm font-semibold text-zinc-900">
+                      <td className="whitespace-nowrap px-4 py-3 text-right text-sm font-semibold text-zinc-900 dark:text-zinc-50">
                         {formatCLP(gasto.monto)}
                       </td>
                     </tr>

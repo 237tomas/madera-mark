@@ -388,7 +388,8 @@ export const ModelName = {
   ProductoMadera: 'ProductoMadera',
   Venta: 'Venta',
   VentaItem: 'VentaItem',
-  Gasto: 'Gasto'
+  Gasto: 'Gasto',
+  CategoriaGasto: 'CategoriaGasto'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -404,7 +405,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cliente" | "productoMadera" | "venta" | "ventaItem" | "gasto"
+    modelProps: "cliente" | "productoMadera" | "venta" | "ventaItem" | "gasto" | "categoriaGasto"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -778,6 +779,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CategoriaGasto: {
+      payload: Prisma.$CategoriaGastoPayload<ExtArgs>
+      fields: Prisma.CategoriaGastoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CategoriaGastoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriaGastoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CategoriaGastoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriaGastoPayload>
+        }
+        findFirst: {
+          args: Prisma.CategoriaGastoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriaGastoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CategoriaGastoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriaGastoPayload>
+        }
+        findMany: {
+          args: Prisma.CategoriaGastoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriaGastoPayload>[]
+        }
+        create: {
+          args: Prisma.CategoriaGastoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriaGastoPayload>
+        }
+        createMany: {
+          args: Prisma.CategoriaGastoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CategoriaGastoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriaGastoPayload>[]
+        }
+        delete: {
+          args: Prisma.CategoriaGastoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriaGastoPayload>
+        }
+        update: {
+          args: Prisma.CategoriaGastoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriaGastoPayload>
+        }
+        deleteMany: {
+          args: Prisma.CategoriaGastoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CategoriaGastoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CategoriaGastoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriaGastoPayload>[]
+        }
+        upsert: {
+          args: Prisma.CategoriaGastoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CategoriaGastoPayload>
+        }
+        aggregate: {
+          args: Prisma.CategoriaGastoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCategoriaGasto>
+        }
+        groupBy: {
+          args: Prisma.CategoriaGastoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CategoriaGastoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CategoriaGastoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CategoriaGastoCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -878,6 +953,15 @@ export const GastoScalarFieldEnum = {
 } as const
 
 export type GastoScalarFieldEnum = (typeof GastoScalarFieldEnum)[keyof typeof GastoScalarFieldEnum]
+
+
+export const CategoriaGastoScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  createdAt: 'createdAt'
+} as const
+
+export type CategoriaGastoScalarFieldEnum = (typeof CategoriaGastoScalarFieldEnum)[keyof typeof CategoriaGastoScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1072,6 +1156,7 @@ export type GlobalOmitConfig = {
   venta?: Prisma.VentaOmit
   ventaItem?: Prisma.VentaItemOmit
   gasto?: Prisma.GastoOmit
+  categoriaGasto?: Prisma.CategoriaGastoOmit
 }
 
 /* Types for Logging */
