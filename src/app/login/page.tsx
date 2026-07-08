@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { btnPrimary, eyebrow, fieldLabel, input, pageShell } from "@/lib/ui";
 import { iniciarSesion } from "./actions";
 
 type LoginPageProps = {
@@ -34,15 +35,29 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           : null;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-zinc-50 via-white to-zinc-100 px-4 py-10">
-      <main className="w-full max-w-md rounded-3xl border border-zinc-200 bg-white p-6 shadow-xl shadow-zinc-200/70 sm:p-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-700">
-          Madera-Mark
-        </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-900">
+    <div className={`${pageShell} flex items-center justify-center`}>
+      <main className="w-full max-w-md rounded-3xl border border-stone-200 bg-white p-6 shadow-sm shadow-stone-200/50 sm:p-8">
+        <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-600 text-white shadow-sm">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-6 w-6"
+            aria-hidden="true"
+          >
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0110 0v4" />
+          </svg>
+        </span>
+        <p className={eyebrow}>Madera-Mark</p>
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
           Acceso administrador
         </h1>
-        <p className="mt-3 text-sm text-zinc-600">
+        <p className="mt-1.5 text-sm text-zinc-500">
           Ingresa la contraseña para gestionar el aserradero.
         </p>
 
@@ -55,7 +70,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         <form action={iniciarSesion} className="mt-6 grid gap-5">
           <input type="hidden" name="next" value={nextPath} />
           <div className="grid gap-2">
-            <label htmlFor="password" className="text-sm font-semibold text-zinc-800">
+            <label htmlFor="password" className={fieldLabel}>
               Contraseña
             </label>
             <input
@@ -63,14 +78,11 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
               name="password"
               type="password"
               autoComplete="current-password"
-              className="h-12 rounded-2xl border border-zinc-300 bg-white px-4 text-sm text-zinc-900 outline-none transition focus:border-zinc-500 focus:ring-4 focus:ring-zinc-100"
+              className={input}
               required
             />
           </div>
-          <button
-            type="submit"
-            className="inline-flex h-12 items-center justify-center rounded-full bg-amber-700 px-6 text-sm font-semibold text-white transition hover:bg-amber-800"
-          >
+          <button type="submit" className={`${btnPrimary} h-12`}>
             Ingresar
           </button>
         </form>

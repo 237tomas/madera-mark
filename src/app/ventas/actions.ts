@@ -114,3 +114,77 @@ export async function crearVenta(formData: FormData) {
   revalidatePath("/resumen");
   redirect("/ventas?ok=1");
 }
+
+// Crear un producto de madera sin salir de la venta. Persiste en ProductoMadera
+// (igual que la página de Stock) y devuelve el producto para seleccionarlo en la
+// línea actual. Mismos campos y validación que el alta de stock.
+const productoRapidoSchema = z.object({
+  tipo: z.string().trim().min(1),
+  espesorPulg: z.coerce.number().positive(),
+  anchoPulg: z.coerce.number().positive(),
+  largoMetros: z.coerce.number().positive(),
+  precioUnit: z.coerce.number().int().positive(),
+  cantidad: z.coerce.number().int().nonnegative(),
+});
+
+export type ProductoRapido = {
+  id: string;
+  tipo: string;
+  espesorPulg: number;
+  anchoPulg: number;
+  largoMetros: number;
+  precioUnit: number;
+  cantidad: number;
+};
+
+export type CrearProductoRapidoResult =
+  | { ok: true; producto: ProductoRapido }
+  | { ok: false; error: string };
+
+export async function crearProductoRapido(input: {
+  tipo: string;
+  espesorPulg: string;
+  anchoPulg: string;
+  largoMetros: string;
+  precioUnit: string;
+  cantidad: string;
+}): Promise<CrearProductoRapidoResult> {
+  await requireAdmin();
+
+  const parsed = productoRapidoSchema.safeParse({
+    tipo: input.tipo,
+    espesorPulg: String(input.espesorPulg ?? "").replace(",", "."),
+    anchoPulg: String(input.anchoPulg ?? "").replace(",", "."),
+    largoMetros: String(input.largoMetros ?? "").replace(",", "."),
+    precioUnit: input.precioUnit,
+    cantidad: input.cantidad,
+  });
+
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: "Revisa los datos del producto: tipo, medidas, precio y cantidad.",
+    };
+  }
+
+  try {
+    const producto = await prisma.productoMadera.create({
+      data: parsed.data,
+      select: {
+        id: true,
+        tipo: true,
+        espesorPulg: true,
+        anchoPulg: true,
+        largoMetros: true,
+        precioUnit: true,
+        cantidad: true,
+      },
+    });
+
+    revalidatePath("/stock");
+    revalidatePath("/ventas");
+    return { ok: true, producto };
+  } catch {
+    return { ok: false, error: "No se pudo crear el producto. Inténtalo otra vez." };
+  }
+}

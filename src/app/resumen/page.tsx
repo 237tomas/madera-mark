@@ -4,6 +4,8 @@ import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { formatCLP } from "@/lib/format";
 import { CHILE_TIME_ZONE, getChileDateParts } from "@/lib/timezone";
+import { PageHeader } from "@/components/page-header";
+import { btnGhost, btnPrimary, btnSecondary, card, fieldLabel, pageShell } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Resumen del mes",
@@ -98,29 +100,13 @@ export default async function ResumenPage({ searchParams }: ResumenPageProps) {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 via-white to-amber-50 px-4 py-8">
-      <main className="mx-auto w-full max-w-5xl rounded-3xl border border-stone-200 bg-white p-5 shadow-xl shadow-stone-200/70 sm:p-7">
-        <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-700">
-              Madera-Mark
-            </p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900">
-              Resumen del mes
-            </h1>
-            <p className="mt-2 text-sm capitalize text-zinc-600">{nombreMes(year, month)}</p>
-          </div>
-          <Link
-            href="/"
-            className="inline-flex h-10 items-center rounded-full border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
-          >
-            Inicio
-          </Link>
-        </div>
+    <div className={pageShell}>
+      <main className={`mx-auto w-full max-w-5xl ${card} p-6 sm:p-8`}>
+        <PageHeader title="Resumen del mes" subtitle={nombreMes(year, month)} />
 
-        <form className="mb-6 flex flex-wrap items-end gap-3 rounded-3xl border border-zinc-200 bg-zinc-50 p-5">
+        <form className="mb-6 flex flex-wrap items-end gap-3 rounded-3xl border border-stone-200 bg-stone-50/60 p-5">
           <div className="grid gap-2">
-            <label htmlFor="month" className="text-sm font-semibold text-zinc-800">
+            <label htmlFor="month" className={fieldLabel}>
               Mes
             </label>
             <input
@@ -128,23 +114,20 @@ export default async function ResumenPage({ searchParams }: ResumenPageProps) {
               name="month"
               type="month"
               defaultValue={monthValue}
-              className="h-11 rounded-2xl border border-zinc-300 bg-white px-4 text-sm text-zinc-900 outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100"
+              className="h-11 rounded-xl border border-zinc-300 bg-white px-3.5 text-sm text-zinc-900 shadow-sm outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100"
             />
           </div>
-          <button
-            type="submit"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-zinc-900 px-6 text-sm font-semibold text-white transition hover:bg-zinc-800"
-          >
+          <button type="submit" className={btnGhost}>
             Ver mes
           </button>
         </form>
 
         <section className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-5">
+          <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-6">
             <p className="text-sm font-semibold text-emerald-800">
               Ganancia (ventas del mes)
             </p>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-emerald-950">
+            <p className="mt-2 text-4xl font-bold tracking-tight text-emerald-950">
               {formatCLP(ganancia)}
             </p>
             <p className="mt-2 text-xs text-emerald-700">
@@ -152,9 +135,9 @@ export default async function ResumenPage({ searchParams }: ResumenPageProps) {
               aparte y no se restan.
             </p>
           </div>
-          <div className="rounded-3xl border border-rose-200 bg-rose-50 p-5">
+          <div className="rounded-3xl border border-rose-200 bg-rose-50 p-6">
             <p className="text-sm font-semibold text-rose-800">Gastos del mes</p>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-rose-950">
+            <p className="mt-2 text-4xl font-bold tracking-tight text-rose-950">
               {formatCLP(egresos.total)}
             </p>
             <p className="mt-2 text-xs text-rose-700">
@@ -164,18 +147,18 @@ export default async function ResumenPage({ searchParams }: ResumenPageProps) {
         </section>
 
         <section className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-5">
+          <div className="rounded-3xl border border-stone-200 bg-stone-50/70 p-6">
             <p className="text-sm font-semibold text-zinc-700">Unidades en stock</p>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-zinc-900">
+            <p className="mt-2 text-4xl font-bold tracking-tight text-zinc-900">
               {unidadesEnStock}
             </p>
             <p className="mt-2 text-xs text-zinc-500">
               Total disponible en productos activos (stock actual, no del mes).
             </p>
           </div>
-          <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-5">
+          <div className="rounded-3xl border border-stone-200 bg-stone-50/70 p-6">
             <p className="text-sm font-semibold text-zinc-700">Valor del inventario</p>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-zinc-900">
+            <p className="mt-2 text-4xl font-bold tracking-tight text-zinc-900">
               {formatCLP(valorInventario)}
             </p>
             <p className="mt-2 text-xs text-zinc-500">
@@ -184,23 +167,14 @@ export default async function ResumenPage({ searchParams }: ResumenPageProps) {
           </div>
         </section>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          <Link
-            href="/ventas"
-            className="inline-flex h-10 items-center rounded-full bg-amber-700 px-4 text-sm font-semibold text-white transition hover:bg-amber-800"
-          >
+        <div className="mt-8 flex flex-wrap gap-2">
+          <Link href="/ventas" className={btnPrimary}>
             Registrar venta
           </Link>
-          <Link
-            href="/gastos"
-            className="inline-flex h-10 items-center rounded-full border border-amber-300 px-4 text-sm font-semibold text-amber-800 transition hover:bg-amber-50"
-          >
+          <Link href="/gastos" className={btnSecondary}>
             Registrar gasto
           </Link>
-          <Link
-            href="/stock"
-            className="inline-flex h-10 items-center rounded-full border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
-          >
+          <Link href="/stock" className={btnGhost}>
             Ver stock
           </Link>
         </div>

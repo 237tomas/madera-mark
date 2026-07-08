@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { hasDatabaseUrl, prisma } from "@/lib/prisma";
+import { PageHeader } from "@/components/page-header";
+import { btnGhost, btnPrimary, btnSecondary, card, fieldLabel, pageShell } from "@/lib/ui";
 import { toggleClienteActivo } from "./actions";
 
 export const metadata: Metadata = {
@@ -58,41 +60,22 @@ export default async function ClientesPage({ searchParams }: ClientesPageProps) 
     : clientes;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-zinc-50 via-white to-zinc-100 px-4 py-10">
-      <main className="mx-auto w-full max-w-6xl rounded-3xl border border-zinc-200 bg-white p-6 shadow-xl shadow-zinc-200/70 sm:p-8">
-        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
-              Madera-Mark
-            </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900">
-              Clientes
-            </h1>
-            <p className="mt-2 text-sm text-zinc-600">
-              Revisa y gestiona los clientes a los que les vendes madera.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/ventas"
-              className="inline-flex h-10 items-center rounded-full bg-amber-700 px-4 text-sm font-semibold text-white transition hover:bg-amber-800"
-            >
-              Nueva venta
-            </Link>
-            <Link
-              href="/"
-              className="inline-flex h-10 items-center rounded-full border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
-            >
-              Inicio
-            </Link>
-            <Link
-              href="/clientes/nuevo"
-              className="inline-flex h-10 items-center rounded-full bg-amber-700 px-4 text-sm font-semibold text-white transition hover:bg-amber-800"
-            >
-              Nuevo cliente
-            </Link>
-          </div>
-        </div>
+    <div className={pageShell}>
+      <main className={`mx-auto w-full max-w-6xl ${card} p-6 sm:p-8`}>
+        <PageHeader
+          title="Clientes"
+          subtitle="Revisa y gestiona los clientes a los que les vendes madera."
+          actions={
+            <>
+              <Link href="/ventas" className={btnSecondary}>
+                Nueva venta
+              </Link>
+              <Link href="/clientes/nuevo" className={btnPrimary}>
+                Nuevo cliente
+              </Link>
+            </>
+          }
+        />
 
         {message ? (
           <p
@@ -113,9 +96,9 @@ export default async function ClientesPage({ searchParams }: ClientesPageProps) 
           </div>
         ) : null}
 
-        <form className="mb-5 flex flex-wrap items-end gap-3">
+        <form className="mb-6 flex flex-wrap items-end gap-3">
           <div className="grid gap-2">
-            <label htmlFor="q" className="text-sm font-semibold text-zinc-800">
+            <label htmlFor="q" className={fieldLabel}>
               Buscar por nombre o RUT
             </label>
             <input
@@ -124,27 +107,21 @@ export default async function ClientesPage({ searchParams }: ClientesPageProps) 
               type="search"
               defaultValue={q ?? ""}
               placeholder="Ej: José o 12.345.678-9"
-              className="h-11 w-72 max-w-full rounded-2xl border border-zinc-300 bg-white px-4 text-sm text-zinc-900 outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100"
+              className="h-11 w-72 max-w-full rounded-xl border border-zinc-300 bg-white px-3.5 text-sm text-zinc-900 shadow-sm outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100"
             />
           </div>
-          <button
-            type="submit"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-zinc-900 px-6 text-sm font-semibold text-white transition hover:bg-zinc-800"
-          >
+          <button type="submit" className={btnGhost}>
             Buscar
           </button>
           {q ? (
-            <Link
-              href="/clientes"
-              className="inline-flex h-11 items-center justify-center rounded-full border border-zinc-300 px-5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
-            >
+            <Link href="/clientes" className={`${btnGhost} font-medium`}>
               Limpiar
             </Link>
           ) : null}
         </form>
 
         {clientesFiltrados.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-6 py-10 text-center">
+          <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-6 py-12 text-center">
             <p className="text-base font-medium text-zinc-700">
               {!isDatabaseConfigured
                 ? "La base de datos aún no está configurada."
@@ -184,7 +161,7 @@ export default async function ClientesPage({ searchParams }: ClientesPageProps) 
               </thead>
               <tbody className="divide-y divide-zinc-100 bg-white">
                 {clientesFiltrados.map((cliente) => (
-                  <tr key={cliente.id}>
+                  <tr key={cliente.id} className="transition hover:bg-stone-50/60">
                     <td className="px-4 py-3 text-sm text-zinc-800">{cliente.rut}</td>
                     <td className="px-4 py-3 text-sm font-medium text-zinc-900">
                       {cliente.nombre}
@@ -207,7 +184,7 @@ export default async function ClientesPage({ searchParams }: ClientesPageProps) 
                       <div className="flex items-center justify-end gap-2">
                         <Link
                           href={`/clientes/${cliente.id}/editar`}
-                          className="inline-flex h-9 items-center rounded-full border border-zinc-300 px-4 text-xs font-semibold text-zinc-700 transition hover:bg-zinc-50"
+                          className="inline-flex h-9 items-center rounded-full border border-zinc-300 bg-white px-4 text-xs font-semibold text-zinc-700 shadow-sm transition hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-zinc-100"
                         >
                           Editar
                         </Link>
@@ -220,10 +197,10 @@ export default async function ClientesPage({ searchParams }: ClientesPageProps) 
                           />
                           <button
                             type="submit"
-                            className={`inline-flex h-9 items-center rounded-full px-4 text-xs font-semibold text-white transition ${
+                            className={`inline-flex h-9 items-center rounded-full px-4 text-xs font-semibold text-white shadow-sm transition focus-visible:outline-none focus-visible:ring-4 ${
                               cliente.activo
-                                ? "bg-zinc-700 hover:bg-zinc-800"
-                                : "bg-emerald-600 hover:bg-emerald-700"
+                                ? "bg-zinc-700 hover:bg-zinc-800 focus-visible:ring-zinc-200"
+                                : "bg-emerald-600 hover:bg-emerald-700 focus-visible:ring-emerald-200"
                             }`}
                           >
                             {cliente.activo ? "Desactivar" : "Activar"}

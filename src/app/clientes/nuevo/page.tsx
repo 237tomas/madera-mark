@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
+import { PageHeader } from "@/components/page-header";
+import {
+  btnGhost,
+  btnPrimary,
+  btnSecondary,
+  card,
+  fieldLabel,
+  input as inputClass,
+  pageShell,
+} from "@/lib/ui";
 import { crearCliente } from "./actions";
 import { RutInput } from "../rut-input";
 
@@ -42,35 +52,17 @@ export default async function NuevoClientePage({
   const successMessage = ok === "1" ? "Cliente guardado correctamente." : null;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-amber-50 via-white to-stone-50 px-4 py-10">
-      <main className="w-full max-w-3xl rounded-3xl border border-amber-100 bg-white p-6 shadow-xl shadow-amber-100/60 sm:p-8">
-        <div className="mb-8 flex items-start justify-between gap-4">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-600">
-              Madera-Mark
-            </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900">
-              Nuevo Cliente
-            </h1>
-            <p className="mt-2 text-sm text-zinc-600">
-              Completa los datos para registrar un cliente en el sistema.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/clientes"
-              className="inline-flex h-10 items-center rounded-full border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
-            >
+    <div className={pageShell}>
+      <main className={`mx-auto w-full max-w-3xl ${card} p-6 sm:p-8`}>
+        <PageHeader
+          title="Nuevo Cliente"
+          subtitle="Completa los datos para registrar un cliente en el sistema."
+          actions={
+            <Link href="/clientes" className={btnSecondary}>
               Ver clientes
             </Link>
-            <Link
-              href="/"
-              className="inline-flex h-10 items-center rounded-full border border-amber-200 px-4 text-sm font-medium text-amber-700 transition hover:bg-amber-50"
-            >
-              Inicio
-            </Link>
-          </div>
-        </div>
+          }
+        />
 
         {successMessage ? (
           <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
@@ -86,20 +78,20 @@ export default async function NuevoClientePage({
 
         <form action={crearCliente} className="grid gap-6">
           <div className="grid gap-2">
-            <label htmlFor="rut" className="text-sm font-medium text-zinc-800">
+            <label htmlFor="rut" className={fieldLabel}>
               RUT
             </label>
             <RutInput
               id="rut"
               name="rut"
               placeholder="12.345.678-9"
-              className="h-11 rounded-xl border border-zinc-300 px-3 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-amber-400 focus:ring-4 focus:ring-amber-100"
+              className={inputClass}
               required
             />
           </div>
 
           <div className="grid gap-2">
-            <label htmlFor="nombre" className="text-sm font-medium text-zinc-800">
+            <label htmlFor="nombre" className={fieldLabel}>
               Nombre
             </label>
             <input
@@ -107,16 +99,13 @@ export default async function NuevoClientePage({
               name="nombre"
               type="text"
               placeholder="Nombre completo"
-              className="h-11 rounded-xl border border-zinc-300 px-3 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-amber-400 focus:ring-4 focus:ring-amber-100"
+              className={inputClass}
               required
             />
           </div>
 
           <div className="grid gap-2">
-            <label
-              htmlFor="telefonoWhatsapp"
-              className="text-sm font-medium text-zinc-800"
-            >
+            <label htmlFor="telefonoWhatsapp" className={fieldLabel}>
               Teléfono WhatsApp
             </label>
             <input
@@ -124,12 +113,12 @@ export default async function NuevoClientePage({
               name="telefonoWhatsapp"
               type="tel"
               placeholder="+56 9 1234 5678"
-              className="h-11 rounded-xl border border-zinc-300 px-3 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-amber-400 focus:ring-4 focus:ring-amber-100"
+              className={inputClass}
               required
             />
           </div>
 
-          <div className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3">
+          <div className="flex items-center gap-3 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3">
             <input
               id="activo"
               name="activo"
@@ -137,13 +126,13 @@ export default async function NuevoClientePage({
               defaultChecked
               className="h-4 w-4 rounded border-zinc-300 text-amber-700 focus:ring-amber-200"
             />
-            <label htmlFor="activo" className="text-sm font-medium text-zinc-800">
+            <label htmlFor="activo" className={fieldLabel}>
               Cliente activo
             </label>
           </div>
 
           <div className="grid gap-2">
-            <label htmlFor="notas" className="text-sm font-medium text-zinc-800">
+            <label htmlFor="notas" className={fieldLabel}>
               Notas
             </label>
             <textarea
@@ -151,21 +140,15 @@ export default async function NuevoClientePage({
               name="notas"
               rows={4}
               placeholder="Comentarios adicionales del cliente..."
-              className="rounded-xl border border-zinc-300 px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-amber-400 focus:ring-4 focus:ring-amber-100"
+              className="rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 shadow-sm outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100"
             />
           </div>
 
           <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:justify-end">
-            <button
-              type="reset"
-              className="inline-flex h-11 items-center justify-center rounded-full border border-zinc-300 px-6 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
-            >
+            <button type="reset" className={btnGhost}>
               Limpiar
             </button>
-            <button
-              type="submit"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-amber-700 px-6 text-sm font-semibold text-white transition hover:bg-amber-800"
-            >
+            <button type="submit" className={btnPrimary}>
               Guardar cliente
             </button>
           </div>

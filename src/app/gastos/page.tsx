@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { hasDatabaseUrl, prisma } from "@/lib/prisma";
 import { formatCLP } from "@/lib/format";
 import { formatFechaChile } from "@/lib/timezone";
+import { PageHeader } from "@/components/page-header";
+import {
+  btnPrimary,
+  card,
+  fieldLabel,
+  input as inputClass,
+  pageShell,
+  sectionTitle,
+} from "@/lib/ui";
 import { crearGasto } from "./actions";
 
 export const metadata: Metadata = {
@@ -34,9 +42,6 @@ function getMessage(
   return null;
 }
 
-const inputClass =
-  "h-11 rounded-2xl border border-zinc-300 bg-white px-4 text-sm text-zinc-900 outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100";
-
 export default async function GastosPage({ searchParams }: GastosPageProps) {
   await requireAdmin();
 
@@ -48,27 +53,12 @@ export default async function GastosPage({ searchParams }: GastosPageProps) {
     : [];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 via-white to-amber-50 px-4 py-10">
-      <main className="mx-auto w-full max-w-5xl rounded-3xl border border-stone-200 bg-white p-6 shadow-xl shadow-stone-200/70 sm:p-8">
-        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-700">
-              Madera-Mark
-            </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900">
-              Gastos
-            </h1>
-            <p className="mt-2 text-sm text-zinc-600">
-              Registra los gastos del negocio: insumos de máquinas y personal temporal.
-            </p>
-          </div>
-          <Link
-            href="/"
-            className="inline-flex h-10 items-center rounded-full border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
-          >
-            Inicio
-          </Link>
-        </div>
+    <div className={pageShell}>
+      <main className={`mx-auto w-full max-w-5xl ${card} p-6 sm:p-8`}>
+        <PageHeader
+          title="Gastos"
+          subtitle="Registra los gastos del negocio: insumos de máquinas y personal temporal."
+        />
 
         {message ? (
           <p
@@ -82,11 +72,11 @@ export default async function GastosPage({ searchParams }: GastosPageProps) {
           </p>
         ) : null}
 
-        <section className="rounded-3xl border border-zinc-200 bg-zinc-50 p-5 sm:p-7">
-          <h2 className="text-xl font-bold tracking-tight text-zinc-900">Nuevo gasto</h2>
+        <section className="rounded-3xl border border-stone-200 bg-stone-50/60 p-5 sm:p-7">
+          <h2 className={sectionTitle}>Nuevo gasto</h2>
           <form action={crearGasto} className="mt-5 grid gap-5 sm:grid-cols-2">
             <div className="grid gap-2">
-              <label htmlFor="categoria" className="text-sm font-semibold text-zinc-800">
+              <label htmlFor="categoria" className={fieldLabel}>
                 Categoría
               </label>
               <select id="categoria" name="categoria" className={inputClass} required>
@@ -95,7 +85,7 @@ export default async function GastosPage({ searchParams }: GastosPageProps) {
               </select>
             </div>
             <div className="grid gap-2">
-              <label htmlFor="monto" className="text-sm font-semibold text-zinc-800">
+              <label htmlFor="monto" className={fieldLabel}>
                 Monto (CLP)
               </label>
               <input
@@ -110,7 +100,7 @@ export default async function GastosPage({ searchParams }: GastosPageProps) {
               />
             </div>
             <div className="grid gap-2 sm:col-span-2">
-              <label htmlFor="descripcion" className="text-sm font-semibold text-zinc-800">
+              <label htmlFor="descripcion" className={fieldLabel}>
                 Descripción
               </label>
               <input
@@ -123,23 +113,18 @@ export default async function GastosPage({ searchParams }: GastosPageProps) {
               />
             </div>
             <div className="sm:col-span-2">
-              <button
-                type="submit"
-                className="inline-flex h-11 items-center justify-center rounded-full bg-amber-700 px-7 text-sm font-semibold text-white transition hover:bg-amber-800"
-              >
+              <button type="submit" className={btnPrimary}>
                 Registrar gasto
               </button>
             </div>
           </form>
         </section>
 
-        <section className="mt-6 rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7">
-          <h2 className="mb-4 text-xl font-bold tracking-tight text-zinc-900">
-            Gastos registrados
-          </h2>
+        <section className="mt-6 rounded-3xl border border-stone-200 bg-white p-5 sm:p-7">
+          <h2 className={`mb-4 ${sectionTitle}`}>Gastos registrados</h2>
 
           {gastos.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-5 py-6 text-center text-sm text-zinc-600">
+            <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-5 py-8 text-center text-sm text-zinc-500">
               Aún no hay gastos registrados.
             </div>
           ) : (
@@ -163,12 +148,14 @@ export default async function GastosPage({ searchParams }: GastosPageProps) {
                 </thead>
                 <tbody className="divide-y divide-zinc-100 bg-white">
                   {gastos.map((gasto) => (
-                    <tr key={gasto.id}>
+                    <tr key={gasto.id} className="transition hover:bg-stone-50/60">
                       <td className="whitespace-nowrap px-4 py-3 text-sm text-zinc-700">
                         {formatFechaChile(gasto.createdAt)}
                       </td>
-                      <td className="px-4 py-3 text-sm text-zinc-700">
-                        {ETIQUETA_CATEGORIA[gasto.categoria] ?? gasto.categoria}
+                      <td className="px-4 py-3 text-sm">
+                        <span className="inline-flex rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-zinc-700">
+                          {ETIQUETA_CATEGORIA[gasto.categoria] ?? gasto.categoria}
+                        </span>
                       </td>
                       <td className="px-4 py-3 text-sm text-zinc-800">
                         {gasto.descripcion}

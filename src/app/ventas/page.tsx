@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
-import { formatCLP, formatMedida } from "@/lib/format";
+import { formatCLP } from "@/lib/format";
 import { formatFechaChile } from "@/lib/timezone";
+import { PageHeader } from "@/components/page-header";
+import { btnSecondary, card, pageShell, sectionTitle } from "@/lib/ui";
 import { VentaForm } from "./venta-form";
 
 export const metadata: Metadata = {
@@ -71,49 +73,22 @@ export default async function VentasPage({ searchParams }: VentasPageProps) {
     }),
   ]);
 
-  const productosOpciones = productos.map((producto) => ({
-    id: producto.id,
-    etiqueta: `${producto.tipo} ${formatMedida(
-      producto.espesorPulg,
-      producto.anchoPulg,
-      producto.largoMetros,
-    )}`,
-    precioUnit: producto.precioUnit,
-    cantidad: producto.cantidad,
-  }));
-
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 via-white to-amber-50 px-4 py-8">
-      <main className="mx-auto w-full max-w-6xl rounded-3xl border border-stone-200 bg-white p-5 shadow-xl shadow-stone-200/70 sm:p-7">
-        <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-700">
-              Madera-Mark
-            </p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900">Ventas</h1>
-            <p className="mt-2 text-sm text-zinc-600">
-              Registra una venta con uno o varios productos. El stock se descuenta al guardar.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/"
-              className="inline-flex h-10 items-center rounded-full border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
-            >
-              Inicio
-            </Link>
-            <Link
-              href="/stock"
-              className="inline-flex h-10 items-center rounded-full border border-amber-300 px-4 text-sm font-semibold text-amber-800 transition hover:bg-amber-50"
-            >
+    <div className={pageShell}>
+      <main className={`mx-auto w-full max-w-6xl ${card} p-5 sm:p-8`}>
+        <PageHeader
+          title="Nueva venta"
+          subtitle="Registra una venta con uno o varios productos. El stock se descuenta al guardar."
+          actions={
+            <Link href="/stock" className={btnSecondary}>
               Ver stock
             </Link>
-          </div>
-        </div>
+          }
+        />
 
         {message ? (
           <p
-            className={`mb-5 rounded-xl px-4 py-3 text-sm font-medium ${
+            className={`mb-6 rounded-xl px-4 py-3 text-sm font-medium ${
               message.kind === "ok"
                 ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
                 : "border border-rose-200 bg-rose-50 text-rose-700"
@@ -123,18 +98,15 @@ export default async function VentasPage({ searchParams }: VentasPageProps) {
           </p>
         ) : null}
 
-        <section className="rounded-3xl border border-zinc-200 bg-zinc-50 p-5 sm:p-7">
-          <h2 className="text-xl font-bold tracking-tight text-zinc-900">Nueva venta</h2>
-          <VentaForm clientes={clientes} productos={productosOpciones} />
+        <section className="rounded-3xl border border-stone-200 bg-stone-50/60 p-5 sm:p-7">
+          <VentaForm clientes={clientes} productos={productos} />
         </section>
 
-        <section className="mt-6 rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7">
-          <h2 className="mb-4 text-xl font-bold tracking-tight text-zinc-900">
-            Últimas ventas
-          </h2>
+        <section className="mt-6 rounded-3xl border border-stone-200 bg-white p-5 sm:p-7">
+          <h2 className={`mb-4 ${sectionTitle}`}>Últimas ventas</h2>
 
           {ultimasVentas.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-5 py-6 text-center text-sm text-zinc-600">
+            <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-5 py-8 text-center text-sm text-zinc-500">
               Aún no hay ventas registradas.
             </div>
           ) : (
@@ -158,7 +130,7 @@ export default async function VentasPage({ searchParams }: VentasPageProps) {
                 </thead>
                 <tbody className="divide-y divide-zinc-100 bg-white">
                   {ultimasVentas.map((venta) => (
-                    <tr key={venta.id}>
+                    <tr key={venta.id} className="transition hover:bg-stone-50/60">
                       <td className="whitespace-nowrap px-4 py-3 text-sm text-zinc-700">
                         {formatFechaChile(venta.createdAt)}
                       </td>

@@ -3,6 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
+import { PageHeader } from "@/components/page-header";
+import {
+  btnGhost,
+  btnPrimary,
+  btnSecondary,
+  card,
+  fieldLabel,
+  input as inputClass,
+  pageShell,
+} from "@/lib/ui";
 import { actualizarProducto } from "../../actions";
 
 export const metadata: Metadata = {
@@ -27,9 +37,6 @@ function getErrorMessage(error: string | undefined): string | null {
   return null;
 }
 
-const inputClass =
-  "h-11 rounded-xl border border-zinc-300 px-3 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-amber-400 focus:ring-4 focus:ring-amber-100";
-
 // El largo se muestra con coma decimal (formato chileno) en el campo.
 function toComma(value: number): string {
   return String(value).replace(".", ",");
@@ -52,29 +59,17 @@ export default async function EditarProductoPage({
   const errorMessage = getErrorMessage(error);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-amber-50 via-white to-stone-50 px-4 py-10">
-      <main className="w-full max-w-3xl rounded-3xl border border-amber-100 bg-white p-6 shadow-xl shadow-amber-100/60 sm:p-8">
-        <div className="mb-8 flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-600">
-              Madera-Mark
-            </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900">
-              Editar producto
-            </h1>
-            <p className="mt-2 text-sm text-zinc-600">
-              Ajusta el tipo, las medidas y el precio. El stock se cambia desde la lista.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/stock"
-              className="inline-flex h-10 items-center rounded-full border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
-            >
+    <div className={pageShell}>
+      <main className={`mx-auto w-full max-w-3xl ${card} p-6 sm:p-8`}>
+        <PageHeader
+          title="Editar producto"
+          subtitle="Ajusta el tipo, las medidas y el precio. El stock se cambia desde la lista."
+          actions={
+            <Link href="/stock" className={btnSecondary}>
               Volver al stock
             </Link>
-          </div>
-        </div>
+          }
+        />
 
         {successMessage ? (
           <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
@@ -92,7 +87,7 @@ export default async function EditarProductoPage({
           <input type="hidden" name="id" value={producto.id} />
 
           <div className="grid gap-2">
-            <label htmlFor="tipo" className="text-sm font-medium text-zinc-800">
+            <label htmlFor="tipo" className={fieldLabel}>
               Tipo de madera
             </label>
             <input
@@ -107,7 +102,7 @@ export default async function EditarProductoPage({
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="grid gap-2">
-              <label htmlFor="espesorPulg" className="text-sm font-medium text-zinc-800">
+              <label htmlFor="espesorPulg" className={fieldLabel}>
                 Espesor (pulgadas)
               </label>
               <input
@@ -121,7 +116,7 @@ export default async function EditarProductoPage({
               />
             </div>
             <div className="grid gap-2">
-              <label htmlFor="anchoPulg" className="text-sm font-medium text-zinc-800">
+              <label htmlFor="anchoPulg" className={fieldLabel}>
                 Ancho (pulgadas)
               </label>
               <input
@@ -135,7 +130,7 @@ export default async function EditarProductoPage({
               />
             </div>
             <div className="grid gap-2">
-              <label htmlFor="largoMetros" className="text-sm font-medium text-zinc-800">
+              <label htmlFor="largoMetros" className={fieldLabel}>
                 Largo (metros)
               </label>
               <input
@@ -152,7 +147,7 @@ export default async function EditarProductoPage({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="grid gap-2">
-              <label htmlFor="precioUnit" className="text-sm font-medium text-zinc-800">
+              <label htmlFor="precioUnit" className={fieldLabel}>
                 Precio unitario (CLP)
               </label>
               <input
@@ -166,8 +161,8 @@ export default async function EditarProductoPage({
                 required
               />
             </div>
-            <div className="grid gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3">
-              <span className="text-sm font-medium text-zinc-800">Stock disponible</span>
+            <div className="grid gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3">
+              <span className={fieldLabel}>Stock disponible</span>
               <span className="text-2xl font-bold text-zinc-900">{producto.cantidad}</span>
               <span className="text-xs text-zinc-500">
                 Se ajusta desde la lista de stock.
@@ -175,7 +170,7 @@ export default async function EditarProductoPage({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3">
+          <div className="flex items-center gap-3 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3">
             <input
               id="activo"
               name="activo"
@@ -183,22 +178,16 @@ export default async function EditarProductoPage({
               defaultChecked={producto.activo}
               className="h-4 w-4 rounded border-zinc-300 text-amber-700 focus:ring-amber-200"
             />
-            <label htmlFor="activo" className="text-sm font-medium text-zinc-800">
+            <label htmlFor="activo" className={fieldLabel}>
               Producto activo (disponible para vender)
             </label>
           </div>
 
           <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:justify-end">
-            <Link
-              href="/stock"
-              className="inline-flex h-11 items-center justify-center rounded-full border border-zinc-300 px-6 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
-            >
+            <Link href="/stock" className={btnGhost}>
               Cancelar
             </Link>
-            <button
-              type="submit"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-amber-700 px-6 text-sm font-semibold text-white transition hover:bg-amber-800"
-            >
+            <button type="submit" className={btnPrimary}>
               Guardar cambios
             </button>
           </div>

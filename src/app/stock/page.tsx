@@ -3,6 +3,8 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { hasDatabaseUrl, prisma } from "@/lib/prisma";
 import { formatCLP, formatMedida } from "@/lib/format";
+import { PageHeader } from "@/components/page-header";
+import { btnPrimary, card, pageShell } from "@/lib/ui";
 import { ajustarCantidad, toggleProductoActivo } from "./actions";
 
 export const metadata: Metadata = {
@@ -41,36 +43,17 @@ export default async function StockPage({ searchParams }: StockPageProps) {
     : [];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 via-white to-amber-50 px-4 py-10">
-      <main className="mx-auto w-full max-w-6xl rounded-3xl border border-stone-200 bg-white p-6 shadow-xl shadow-stone-200/70 sm:p-8">
-        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-700">
-              Madera-Mark
-            </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900">
-              Stock de madera
-            </h1>
-            <p className="mt-2 text-sm text-zinc-600">
-              Inventario disponible por tipo y medida (espesor y ancho en pulgadas, largo
-              en metros).
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/"
-              className="inline-flex h-10 items-center rounded-full border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
-            >
-              Inicio
-            </Link>
-            <Link
-              href="/stock/nuevo"
-              className="inline-flex h-10 items-center rounded-full bg-amber-700 px-4 text-sm font-semibold text-white transition hover:bg-amber-800"
-            >
+    <div className={pageShell}>
+      <main className={`mx-auto w-full max-w-6xl ${card} p-6 sm:p-8`}>
+        <PageHeader
+          title="Stock de madera"
+          subtitle="Inventario por tipo y medida (espesor y ancho en pulgadas, largo en metros)."
+          actions={
+            <Link href="/stock/nuevo" className={btnPrimary}>
               Nuevo producto
             </Link>
-          </div>
-        </div>
+          }
+        />
 
         {message ? (
           <p
@@ -91,7 +74,7 @@ export default async function StockPage({ searchParams }: StockPageProps) {
         ) : null}
 
         {productos.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-6 py-10 text-center">
+          <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-6 py-12 text-center">
             <p className="text-base font-medium text-zinc-700">
               {isDatabaseConfigured
                 ? "Aún no hay productos en el inventario."
@@ -130,7 +113,12 @@ export default async function StockPage({ searchParams }: StockPageProps) {
               </thead>
               <tbody className="divide-y divide-zinc-100 bg-white">
                 {productos.map((producto) => (
-                  <tr key={producto.id} className={producto.activo ? "" : "bg-zinc-50/60"}>
+                  <tr
+                    key={producto.id}
+                    className={`transition hover:bg-stone-50/60 ${
+                      producto.activo ? "" : "bg-zinc-50/60"
+                    }`}
+                  >
                     <td className="px-4 py-3 text-sm font-medium text-zinc-900">
                       {producto.tipo}
                       {producto.activo ? null : (
@@ -161,11 +149,11 @@ export default async function StockPage({ searchParams }: StockPageProps) {
                           step="1"
                           placeholder="+10 / -5"
                           required
-                          className="h-9 w-24 rounded-lg border border-zinc-300 px-2 text-sm text-zinc-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-100"
+                          className="h-9 w-24 rounded-lg border border-zinc-300 px-2 text-sm text-zinc-900 shadow-sm outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-100"
                         />
                         <button
                           type="submit"
-                          className="inline-flex h-9 items-center rounded-full border border-amber-300 px-3 text-xs font-semibold text-amber-800 transition hover:bg-amber-50"
+                          className="inline-flex h-9 items-center rounded-full border border-amber-300 bg-white px-3 text-xs font-semibold text-amber-800 shadow-sm transition hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-100"
                         >
                           Aplicar
                         </button>
@@ -175,7 +163,7 @@ export default async function StockPage({ searchParams }: StockPageProps) {
                       <div className="flex items-center justify-end gap-2">
                         <Link
                           href={`/stock/${producto.id}/editar`}
-                          className="inline-flex h-9 items-center rounded-full border border-zinc-300 px-4 text-xs font-semibold text-zinc-700 transition hover:bg-zinc-50"
+                          className="inline-flex h-9 items-center rounded-full border border-zinc-300 bg-white px-4 text-xs font-semibold text-zinc-700 shadow-sm transition hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-zinc-100"
                         >
                           Editar
                         </Link>
@@ -188,10 +176,10 @@ export default async function StockPage({ searchParams }: StockPageProps) {
                           />
                           <button
                             type="submit"
-                            className={`inline-flex h-9 items-center rounded-full px-4 text-xs font-semibold text-white transition ${
+                            className={`inline-flex h-9 items-center rounded-full px-4 text-xs font-semibold text-white shadow-sm transition focus-visible:outline-none focus-visible:ring-4 ${
                               producto.activo
-                                ? "bg-zinc-700 hover:bg-zinc-800"
-                                : "bg-emerald-600 hover:bg-emerald-700"
+                                ? "bg-zinc-700 hover:bg-zinc-800 focus-visible:ring-zinc-200"
+                                : "bg-emerald-600 hover:bg-emerald-700 focus-visible:ring-emerald-200"
                             }`}
                           >
                             {producto.activo ? "Desactivar" : "Activar"}
