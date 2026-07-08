@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# base de datos local de desarrollo (Postgres embebido)
+/.localdb
+
 # next.js
 /.next/
 /out/
