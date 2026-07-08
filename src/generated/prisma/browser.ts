@@ -23,12 +23,22 @@ export * from './enums';
  */
 export type Cliente = Prisma.ClienteModel
 /**
- * Model MensajeChat
+ * Model ProductoMadera
  * 
  */
-export type MensajeChat = Prisma.MensajeChatModel
+export type ProductoMadera = Prisma.ProductoMaderaModel
 /**
- * Model Comprobante
+ * Model Venta
  * 
  */
-export type Comprobante = Prisma.ComprobanteModel
+export type Venta = Prisma.VentaModel
+/**
+ * Model VentaItem
+ * 
+ */
+export type VentaItem = Prisma.VentaItemModel
+/**
+ * Model Gasto
+ * 
+ */
+export type Gasto = Prisma.GastoModel

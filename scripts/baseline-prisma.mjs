@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { URL } from "node:url";
 import pg from "pg";
 
-const baselineMigration = "20260620000000_init";
+const baselineMigration = "20260707000000_init";
 const schemaArgs = ["--schema", "prisma/schema.prisma"];
 const connectionString = process.env.DATABASE_URL;
 
@@ -43,13 +43,13 @@ try {
   const { rows } = await client.query(`
     SELECT
       to_regclass('public."Cliente"') IS NOT NULL AS has_cliente,
-      to_regclass('public."Comprobante"') IS NOT NULL AS has_comprobante,
+      to_regclass('public."Venta"') IS NOT NULL AS has_venta,
       to_regclass('public."_prisma_migrations"') IS NOT NULL AS has_migrations_table;
   `);
   const state = rows[0];
 
-  if (state.has_cliente !== state.has_comprobante) {
-    throw new Error("Database has an incomplete legacy schema; baseline was not applied.");
+  if (state.has_cliente !== state.has_venta) {
+    throw new Error("Database has an incomplete schema; baseline was not applied.");
   }
 
   if (state.has_cliente) {

@@ -20,18 +20,8 @@ export type ClienteModel = runtime.Types.Result.DefaultSelection<Prisma.$Cliente
 
 export type AggregateCliente = {
   _count: ClienteCountAggregateOutputType | null
-  _avg: ClienteAvgAggregateOutputType | null
-  _sum: ClienteSumAggregateOutputType | null
   _min: ClienteMinAggregateOutputType | null
   _max: ClienteMaxAggregateOutputType | null
-}
-
-export type ClienteAvgAggregateOutputType = {
-  precioKiloActual: number | null
-}
-
-export type ClienteSumAggregateOutputType = {
-  precioKiloActual: number | null
 }
 
 export type ClienteMinAggregateOutputType = {
@@ -39,7 +29,6 @@ export type ClienteMinAggregateOutputType = {
   rut: string | null
   nombre: string | null
   telefonoWhatsapp: string | null
-  precioKiloActual: number | null
   activo: boolean | null
   notas: string | null
   createdAt: Date | null
@@ -51,7 +40,6 @@ export type ClienteMaxAggregateOutputType = {
   rut: string | null
   nombre: string | null
   telefonoWhatsapp: string | null
-  precioKiloActual: number | null
   activo: boolean | null
   notas: string | null
   createdAt: Date | null
@@ -63,7 +51,6 @@ export type ClienteCountAggregateOutputType = {
   rut: number
   nombre: number
   telefonoWhatsapp: number
-  precioKiloActual: number
   activo: number
   notas: number
   createdAt: number
@@ -72,20 +59,11 @@ export type ClienteCountAggregateOutputType = {
 }
 
 
-export type ClienteAvgAggregateInputType = {
-  precioKiloActual?: true
-}
-
-export type ClienteSumAggregateInputType = {
-  precioKiloActual?: true
-}
-
 export type ClienteMinAggregateInputType = {
   id?: true
   rut?: true
   nombre?: true
   telefonoWhatsapp?: true
-  precioKiloActual?: true
   activo?: true
   notas?: true
   createdAt?: true
@@ -97,7 +75,6 @@ export type ClienteMaxAggregateInputType = {
   rut?: true
   nombre?: true
   telefonoWhatsapp?: true
-  precioKiloActual?: true
   activo?: true
   notas?: true
   createdAt?: true
@@ -109,7 +86,6 @@ export type ClienteCountAggregateInputType = {
   rut?: true
   nombre?: true
   telefonoWhatsapp?: true
-  precioKiloActual?: true
   activo?: true
   notas?: true
   createdAt?: true
@@ -155,18 +131,6 @@ export type ClienteAggregateArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: ClienteAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: ClienteSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: ClienteMinAggregateInputType
@@ -197,8 +161,6 @@ export type ClienteGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   _count?: ClienteCountAggregateInputType | true
-  _avg?: ClienteAvgAggregateInputType
-  _sum?: ClienteSumAggregateInputType
   _min?: ClienteMinAggregateInputType
   _max?: ClienteMaxAggregateInputType
 }
@@ -208,14 +170,11 @@ export type ClienteGroupByOutputType = {
   rut: string
   nombre: string
   telefonoWhatsapp: string
-  precioKiloActual: number
   activo: boolean
   notas: string | null
   createdAt: Date
   updatedAt: Date
   _count: ClienteCountAggregateOutputType | null
-  _avg: ClienteAvgAggregateOutputType | null
-  _sum: ClienteSumAggregateOutputType | null
   _min: ClienteMinAggregateOutputType | null
   _max: ClienteMaxAggregateOutputType | null
 }
@@ -243,12 +202,11 @@ export type ClienteWhereInput = {
   rut?: Prisma.StringFilter<"Cliente"> | string
   nombre?: Prisma.StringFilter<"Cliente"> | string
   telefonoWhatsapp?: Prisma.StringFilter<"Cliente"> | string
-  precioKiloActual?: Prisma.IntFilter<"Cliente"> | number
   activo?: Prisma.BoolFilter<"Cliente"> | boolean
   notas?: Prisma.StringNullableFilter<"Cliente"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Cliente"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Cliente"> | Date | string
-  comprobantes?: Prisma.ComprobanteListRelationFilter
+  ventas?: Prisma.VentaListRelationFilter
 }
 
 export type ClienteOrderByWithRelationInput = {
@@ -256,12 +214,11 @@ export type ClienteOrderByWithRelationInput = {
   rut?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   telefonoWhatsapp?: Prisma.SortOrder
-  precioKiloActual?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   notas?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  comprobantes?: Prisma.ComprobanteOrderByRelationAggregateInput
+  ventas?: Prisma.VentaOrderByRelationAggregateInput
 }
 
 export type ClienteWhereUniqueInput = Prisma.AtLeast<{
@@ -272,12 +229,11 @@ export type ClienteWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ClienteWhereInput | Prisma.ClienteWhereInput[]
   nombre?: Prisma.StringFilter<"Cliente"> | string
   telefonoWhatsapp?: Prisma.StringFilter<"Cliente"> | string
-  precioKiloActual?: Prisma.IntFilter<"Cliente"> | number
   activo?: Prisma.BoolFilter<"Cliente"> | boolean
   notas?: Prisma.StringNullableFilter<"Cliente"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Cliente"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Cliente"> | Date | string
-  comprobantes?: Prisma.ComprobanteListRelationFilter
+  ventas?: Prisma.VentaListRelationFilter
 }, "id" | "rut">
 
 export type ClienteOrderByWithAggregationInput = {
@@ -285,16 +241,13 @@ export type ClienteOrderByWithAggregationInput = {
   rut?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   telefonoWhatsapp?: Prisma.SortOrder
-  precioKiloActual?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   notas?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ClienteCountOrderByAggregateInput
-  _avg?: Prisma.ClienteAvgOrderByAggregateInput
   _max?: Prisma.ClienteMaxOrderByAggregateInput
   _min?: Prisma.ClienteMinOrderByAggregateInput
-  _sum?: Prisma.ClienteSumOrderByAggregateInput
 }
 
 export type ClienteScalarWhereWithAggregatesInput = {
@@ -305,7 +258,6 @@ export type ClienteScalarWhereWithAggregatesInput = {
   rut?: Prisma.StringWithAggregatesFilter<"Cliente"> | string
   nombre?: Prisma.StringWithAggregatesFilter<"Cliente"> | string
   telefonoWhatsapp?: Prisma.StringWithAggregatesFilter<"Cliente"> | string
-  precioKiloActual?: Prisma.IntWithAggregatesFilter<"Cliente"> | number
   activo?: Prisma.BoolWithAggregatesFilter<"Cliente"> | boolean
   notas?: Prisma.StringNullableWithAggregatesFilter<"Cliente"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Cliente"> | Date | string
@@ -317,12 +269,11 @@ export type ClienteCreateInput = {
   rut: string
   nombre: string
   telefonoWhatsapp: string
-  precioKiloActual: number
   activo?: boolean
   notas?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  comprobantes?: Prisma.ComprobanteCreateNestedManyWithoutClienteInput
+  ventas?: Prisma.VentaCreateNestedManyWithoutClienteInput
 }
 
 export type ClienteUncheckedCreateInput = {
@@ -330,12 +281,11 @@ export type ClienteUncheckedCreateInput = {
   rut: string
   nombre: string
   telefonoWhatsapp: string
-  precioKiloActual: number
   activo?: boolean
   notas?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  comprobantes?: Prisma.ComprobanteUncheckedCreateNestedManyWithoutClienteInput
+  ventas?: Prisma.VentaUncheckedCreateNestedManyWithoutClienteInput
 }
 
 export type ClienteUpdateInput = {
@@ -343,12 +293,11 @@ export type ClienteUpdateInput = {
   rut?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefonoWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
-  precioKiloActual?: Prisma.IntFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  comprobantes?: Prisma.ComprobanteUpdateManyWithoutClienteNestedInput
+  ventas?: Prisma.VentaUpdateManyWithoutClienteNestedInput
 }
 
 export type ClienteUncheckedUpdateInput = {
@@ -356,12 +305,11 @@ export type ClienteUncheckedUpdateInput = {
   rut?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefonoWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
-  precioKiloActual?: Prisma.IntFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  comprobantes?: Prisma.ComprobanteUncheckedUpdateManyWithoutClienteNestedInput
+  ventas?: Prisma.VentaUncheckedUpdateManyWithoutClienteNestedInput
 }
 
 export type ClienteCreateManyInput = {
@@ -369,7 +317,6 @@ export type ClienteCreateManyInput = {
   rut: string
   nombre: string
   telefonoWhatsapp: string
-  precioKiloActual: number
   activo?: boolean
   notas?: string | null
   createdAt?: Date | string
@@ -381,7 +328,6 @@ export type ClienteUpdateManyMutationInput = {
   rut?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefonoWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
-  precioKiloActual?: Prisma.IntFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -393,7 +339,6 @@ export type ClienteUncheckedUpdateManyInput = {
   rut?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefonoWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
-  precioKiloActual?: Prisma.IntFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -405,15 +350,10 @@ export type ClienteCountOrderByAggregateInput = {
   rut?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   telefonoWhatsapp?: Prisma.SortOrder
-  precioKiloActual?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   notas?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type ClienteAvgOrderByAggregateInput = {
-  precioKiloActual?: Prisma.SortOrder
 }
 
 export type ClienteMaxOrderByAggregateInput = {
@@ -421,7 +361,6 @@ export type ClienteMaxOrderByAggregateInput = {
   rut?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   telefonoWhatsapp?: Prisma.SortOrder
-  precioKiloActual?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   notas?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -433,15 +372,10 @@ export type ClienteMinOrderByAggregateInput = {
   rut?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   telefonoWhatsapp?: Prisma.SortOrder
-  precioKiloActual?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   notas?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type ClienteSumOrderByAggregateInput = {
-  precioKiloActual?: Prisma.SortOrder
 }
 
 export type ClienteScalarRelationFilter = {
@@ -451,14 +385,6 @@ export type ClienteScalarRelationFilter = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
-}
-
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
 }
 
 export type BoolFieldUpdateOperationsInput = {
@@ -473,78 +399,74 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
-export type ClienteCreateNestedOneWithoutComprobantesInput = {
-  create?: Prisma.XOR<Prisma.ClienteCreateWithoutComprobantesInput, Prisma.ClienteUncheckedCreateWithoutComprobantesInput>
-  connectOrCreate?: Prisma.ClienteCreateOrConnectWithoutComprobantesInput
+export type ClienteCreateNestedOneWithoutVentasInput = {
+  create?: Prisma.XOR<Prisma.ClienteCreateWithoutVentasInput, Prisma.ClienteUncheckedCreateWithoutVentasInput>
+  connectOrCreate?: Prisma.ClienteCreateOrConnectWithoutVentasInput
   connect?: Prisma.ClienteWhereUniqueInput
 }
 
-export type ClienteUpdateOneRequiredWithoutComprobantesNestedInput = {
-  create?: Prisma.XOR<Prisma.ClienteCreateWithoutComprobantesInput, Prisma.ClienteUncheckedCreateWithoutComprobantesInput>
-  connectOrCreate?: Prisma.ClienteCreateOrConnectWithoutComprobantesInput
-  upsert?: Prisma.ClienteUpsertWithoutComprobantesInput
+export type ClienteUpdateOneRequiredWithoutVentasNestedInput = {
+  create?: Prisma.XOR<Prisma.ClienteCreateWithoutVentasInput, Prisma.ClienteUncheckedCreateWithoutVentasInput>
+  connectOrCreate?: Prisma.ClienteCreateOrConnectWithoutVentasInput
+  upsert?: Prisma.ClienteUpsertWithoutVentasInput
   connect?: Prisma.ClienteWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ClienteUpdateToOneWithWhereWithoutComprobantesInput, Prisma.ClienteUpdateWithoutComprobantesInput>, Prisma.ClienteUncheckedUpdateWithoutComprobantesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClienteUpdateToOneWithWhereWithoutVentasInput, Prisma.ClienteUpdateWithoutVentasInput>, Prisma.ClienteUncheckedUpdateWithoutVentasInput>
 }
 
-export type ClienteCreateWithoutComprobantesInput = {
+export type ClienteCreateWithoutVentasInput = {
   id?: string
   rut: string
   nombre: string
   telefonoWhatsapp: string
-  precioKiloActual: number
   activo?: boolean
   notas?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type ClienteUncheckedCreateWithoutComprobantesInput = {
+export type ClienteUncheckedCreateWithoutVentasInput = {
   id?: string
   rut: string
   nombre: string
   telefonoWhatsapp: string
-  precioKiloActual: number
   activo?: boolean
   notas?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type ClienteCreateOrConnectWithoutComprobantesInput = {
+export type ClienteCreateOrConnectWithoutVentasInput = {
   where: Prisma.ClienteWhereUniqueInput
-  create: Prisma.XOR<Prisma.ClienteCreateWithoutComprobantesInput, Prisma.ClienteUncheckedCreateWithoutComprobantesInput>
+  create: Prisma.XOR<Prisma.ClienteCreateWithoutVentasInput, Prisma.ClienteUncheckedCreateWithoutVentasInput>
 }
 
-export type ClienteUpsertWithoutComprobantesInput = {
-  update: Prisma.XOR<Prisma.ClienteUpdateWithoutComprobantesInput, Prisma.ClienteUncheckedUpdateWithoutComprobantesInput>
-  create: Prisma.XOR<Prisma.ClienteCreateWithoutComprobantesInput, Prisma.ClienteUncheckedCreateWithoutComprobantesInput>
+export type ClienteUpsertWithoutVentasInput = {
+  update: Prisma.XOR<Prisma.ClienteUpdateWithoutVentasInput, Prisma.ClienteUncheckedUpdateWithoutVentasInput>
+  create: Prisma.XOR<Prisma.ClienteCreateWithoutVentasInput, Prisma.ClienteUncheckedCreateWithoutVentasInput>
   where?: Prisma.ClienteWhereInput
 }
 
-export type ClienteUpdateToOneWithWhereWithoutComprobantesInput = {
+export type ClienteUpdateToOneWithWhereWithoutVentasInput = {
   where?: Prisma.ClienteWhereInput
-  data: Prisma.XOR<Prisma.ClienteUpdateWithoutComprobantesInput, Prisma.ClienteUncheckedUpdateWithoutComprobantesInput>
+  data: Prisma.XOR<Prisma.ClienteUpdateWithoutVentasInput, Prisma.ClienteUncheckedUpdateWithoutVentasInput>
 }
 
-export type ClienteUpdateWithoutComprobantesInput = {
+export type ClienteUpdateWithoutVentasInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   rut?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefonoWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
-  precioKiloActual?: Prisma.IntFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ClienteUncheckedUpdateWithoutComprobantesInput = {
+export type ClienteUncheckedUpdateWithoutVentasInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   rut?: Prisma.StringFieldUpdateOperationsInput | string
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefonoWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
-  precioKiloActual?: Prisma.IntFieldUpdateOperationsInput | number
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -557,11 +479,11 @@ export type ClienteUncheckedUpdateWithoutComprobantesInput = {
  */
 
 export type ClienteCountOutputType = {
-  comprobantes: number
+  ventas: number
 }
 
 export type ClienteCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  comprobantes?: boolean | ClienteCountOutputTypeCountComprobantesArgs
+  ventas?: boolean | ClienteCountOutputTypeCountVentasArgs
 }
 
 /**
@@ -577,8 +499,8 @@ export type ClienteCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
 /**
  * ClienteCountOutputType without action
  */
-export type ClienteCountOutputTypeCountComprobantesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ComprobanteWhereInput
+export type ClienteCountOutputTypeCountVentasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VentaWhereInput
 }
 
 
@@ -587,12 +509,11 @@ export type ClienteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   rut?: boolean
   nombre?: boolean
   telefonoWhatsapp?: boolean
-  precioKiloActual?: boolean
   activo?: boolean
   notas?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  comprobantes?: boolean | Prisma.Cliente$comprobantesArgs<ExtArgs>
+  ventas?: boolean | Prisma.Cliente$ventasArgs<ExtArgs>
   _count?: boolean | Prisma.ClienteCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["cliente"]>
 
@@ -601,7 +522,6 @@ export type ClienteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   rut?: boolean
   nombre?: boolean
   telefonoWhatsapp?: boolean
-  precioKiloActual?: boolean
   activo?: boolean
   notas?: boolean
   createdAt?: boolean
@@ -613,7 +533,6 @@ export type ClienteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   rut?: boolean
   nombre?: boolean
   telefonoWhatsapp?: boolean
-  precioKiloActual?: boolean
   activo?: boolean
   notas?: boolean
   createdAt?: boolean
@@ -625,16 +544,15 @@ export type ClienteSelectScalar = {
   rut?: boolean
   nombre?: boolean
   telefonoWhatsapp?: boolean
-  precioKiloActual?: boolean
   activo?: boolean
   notas?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ClienteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "rut" | "nombre" | "telefonoWhatsapp" | "precioKiloActual" | "activo" | "notas" | "createdAt" | "updatedAt", ExtArgs["result"]["cliente"]>
+export type ClienteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "rut" | "nombre" | "telefonoWhatsapp" | "activo" | "notas" | "createdAt" | "updatedAt", ExtArgs["result"]["cliente"]>
 export type ClienteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  comprobantes?: boolean | Prisma.Cliente$comprobantesArgs<ExtArgs>
+  ventas?: boolean | Prisma.Cliente$ventasArgs<ExtArgs>
   _count?: boolean | Prisma.ClienteCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClienteIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -643,14 +561,13 @@ export type ClienteIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $ClientePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Cliente"
   objects: {
-    comprobantes: Prisma.$ComprobantePayload<ExtArgs>[]
+    ventas: Prisma.$VentaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     rut: string
     nombre: string
     telefonoWhatsapp: string
-    precioKiloActual: number
     activo: boolean
     notas: string | null
     createdAt: Date
@@ -1049,7 +966,7 @@ readonly fields: ClienteFieldRefs;
  */
 export interface Prisma__ClienteClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  comprobantes<T extends Prisma.Cliente$comprobantesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cliente$comprobantesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ComprobantePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ventas<T extends Prisma.Cliente$ventasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cliente$ventasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VentaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1083,7 +1000,6 @@ export interface ClienteFieldRefs {
   readonly rut: Prisma.FieldRef<"Cliente", 'String'>
   readonly nombre: Prisma.FieldRef<"Cliente", 'String'>
   readonly telefonoWhatsapp: Prisma.FieldRef<"Cliente", 'String'>
-  readonly precioKiloActual: Prisma.FieldRef<"Cliente", 'Int'>
   readonly activo: Prisma.FieldRef<"Cliente", 'Boolean'>
   readonly notas: Prisma.FieldRef<"Cliente", 'String'>
   readonly createdAt: Prisma.FieldRef<"Cliente", 'DateTime'>
@@ -1481,27 +1397,27 @@ export type ClienteDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Cliente.comprobantes
+ * Cliente.ventas
  */
-export type Cliente$comprobantesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Cliente$ventasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Comprobante
+   * Select specific fields to fetch from the Venta
    */
-  select?: Prisma.ComprobanteSelect<ExtArgs> | null
+  select?: Prisma.VentaSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Comprobante
+   * Omit specific fields from the Venta
    */
-  omit?: Prisma.ComprobanteOmit<ExtArgs> | null
+  omit?: Prisma.VentaOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ComprobanteInclude<ExtArgs> | null
-  where?: Prisma.ComprobanteWhereInput
-  orderBy?: Prisma.ComprobanteOrderByWithRelationInput | Prisma.ComprobanteOrderByWithRelationInput[]
-  cursor?: Prisma.ComprobanteWhereUniqueInput
+  include?: Prisma.VentaInclude<ExtArgs> | null
+  where?: Prisma.VentaWhereInput
+  orderBy?: Prisma.VentaOrderByWithRelationInput | Prisma.VentaOrderByWithRelationInput[]
+  cursor?: Prisma.VentaWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ComprobanteScalarFieldEnum | Prisma.ComprobanteScalarFieldEnum[]
+  distinct?: Prisma.VentaScalarFieldEnum | Prisma.VentaScalarFieldEnum[]
 }
 
 /**

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ChatbotGate } from "@/app/chatbot/chatbot-gate";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,11 +14,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Frambuesas App",
-    template: "%s · Frambuesas App",
+    default: "Madera-Mark",
+    template: "%s · Madera-Mark",
   },
   description:
-    "Gestión de clientes y comprobantes de venta de frambuesas.",
+    "Gestión del aserradero: stock de madera, ventas, gastos y resumen del mes.",
 };
 
 export default function RootLayout({
@@ -34,7 +33,6 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         {children}
-        <ChatbotGate />
       </body>
     </html>
   );

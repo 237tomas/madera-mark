@@ -385,8 +385,10 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Cliente: 'Cliente',
-  MensajeChat: 'MensajeChat',
-  Comprobante: 'Comprobante'
+  ProductoMadera: 'ProductoMadera',
+  Venta: 'Venta',
+  VentaItem: 'VentaItem',
+  Gasto: 'Gasto'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -402,7 +404,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cliente" | "mensajeChat" | "comprobante"
+    modelProps: "cliente" | "productoMadera" | "venta" | "ventaItem" | "gasto"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -480,151 +482,299 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    MensajeChat: {
-      payload: Prisma.$MensajeChatPayload<ExtArgs>
-      fields: Prisma.MensajeChatFieldRefs
+    ProductoMadera: {
+      payload: Prisma.$ProductoMaderaPayload<ExtArgs>
+      fields: Prisma.ProductoMaderaFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.MensajeChatFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MensajeChatPayload> | null
+          args: Prisma.ProductoMaderaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductoMaderaPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.MensajeChatFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MensajeChatPayload>
+          args: Prisma.ProductoMaderaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductoMaderaPayload>
         }
         findFirst: {
-          args: Prisma.MensajeChatFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MensajeChatPayload> | null
+          args: Prisma.ProductoMaderaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductoMaderaPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.MensajeChatFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MensajeChatPayload>
+          args: Prisma.ProductoMaderaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductoMaderaPayload>
         }
         findMany: {
-          args: Prisma.MensajeChatFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MensajeChatPayload>[]
+          args: Prisma.ProductoMaderaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductoMaderaPayload>[]
         }
         create: {
-          args: Prisma.MensajeChatCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MensajeChatPayload>
+          args: Prisma.ProductoMaderaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductoMaderaPayload>
         }
         createMany: {
-          args: Prisma.MensajeChatCreateManyArgs<ExtArgs>
+          args: Prisma.ProductoMaderaCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.MensajeChatCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MensajeChatPayload>[]
+          args: Prisma.ProductoMaderaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductoMaderaPayload>[]
         }
         delete: {
-          args: Prisma.MensajeChatDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MensajeChatPayload>
+          args: Prisma.ProductoMaderaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductoMaderaPayload>
         }
         update: {
-          args: Prisma.MensajeChatUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MensajeChatPayload>
+          args: Prisma.ProductoMaderaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductoMaderaPayload>
         }
         deleteMany: {
-          args: Prisma.MensajeChatDeleteManyArgs<ExtArgs>
+          args: Prisma.ProductoMaderaDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.MensajeChatUpdateManyArgs<ExtArgs>
+          args: Prisma.ProductoMaderaUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.MensajeChatUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MensajeChatPayload>[]
+          args: Prisma.ProductoMaderaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductoMaderaPayload>[]
         }
         upsert: {
-          args: Prisma.MensajeChatUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MensajeChatPayload>
+          args: Prisma.ProductoMaderaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductoMaderaPayload>
         }
         aggregate: {
-          args: Prisma.MensajeChatAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateMensajeChat>
+          args: Prisma.ProductoMaderaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProductoMadera>
         }
         groupBy: {
-          args: Prisma.MensajeChatGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.MensajeChatGroupByOutputType>[]
+          args: Prisma.ProductoMaderaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductoMaderaGroupByOutputType>[]
         }
         count: {
-          args: Prisma.MensajeChatCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.MensajeChatCountAggregateOutputType> | number
+          args: Prisma.ProductoMaderaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductoMaderaCountAggregateOutputType> | number
         }
       }
     }
-    Comprobante: {
-      payload: Prisma.$ComprobantePayload<ExtArgs>
-      fields: Prisma.ComprobanteFieldRefs
+    Venta: {
+      payload: Prisma.$VentaPayload<ExtArgs>
+      fields: Prisma.VentaFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.ComprobanteFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ComprobantePayload> | null
+          args: Prisma.VentaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.ComprobanteFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ComprobantePayload>
+          args: Prisma.VentaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaPayload>
         }
         findFirst: {
-          args: Prisma.ComprobanteFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ComprobantePayload> | null
+          args: Prisma.VentaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.ComprobanteFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ComprobantePayload>
+          args: Prisma.VentaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaPayload>
         }
         findMany: {
-          args: Prisma.ComprobanteFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ComprobantePayload>[]
+          args: Prisma.VentaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaPayload>[]
         }
         create: {
-          args: Prisma.ComprobanteCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ComprobantePayload>
+          args: Prisma.VentaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaPayload>
         }
         createMany: {
-          args: Prisma.ComprobanteCreateManyArgs<ExtArgs>
+          args: Prisma.VentaCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.ComprobanteCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ComprobantePayload>[]
+          args: Prisma.VentaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaPayload>[]
         }
         delete: {
-          args: Prisma.ComprobanteDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ComprobantePayload>
+          args: Prisma.VentaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaPayload>
         }
         update: {
-          args: Prisma.ComprobanteUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ComprobantePayload>
+          args: Prisma.VentaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaPayload>
         }
         deleteMany: {
-          args: Prisma.ComprobanteDeleteManyArgs<ExtArgs>
+          args: Prisma.VentaDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.ComprobanteUpdateManyArgs<ExtArgs>
+          args: Prisma.VentaUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.ComprobanteUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ComprobantePayload>[]
+          args: Prisma.VentaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaPayload>[]
         }
         upsert: {
-          args: Prisma.ComprobanteUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ComprobantePayload>
+          args: Prisma.VentaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaPayload>
         }
         aggregate: {
-          args: Prisma.ComprobanteAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateComprobante>
+          args: Prisma.VentaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVenta>
         }
         groupBy: {
-          args: Prisma.ComprobanteGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ComprobanteGroupByOutputType>[]
+          args: Prisma.VentaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VentaGroupByOutputType>[]
         }
         count: {
-          args: Prisma.ComprobanteCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ComprobanteCountAggregateOutputType> | number
+          args: Prisma.VentaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VentaCountAggregateOutputType> | number
+        }
+      }
+    }
+    VentaItem: {
+      payload: Prisma.$VentaItemPayload<ExtArgs>
+      fields: Prisma.VentaItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VentaItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VentaItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaItemPayload>
+        }
+        findFirst: {
+          args: Prisma.VentaItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VentaItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaItemPayload>
+        }
+        findMany: {
+          args: Prisma.VentaItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaItemPayload>[]
+        }
+        create: {
+          args: Prisma.VentaItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaItemPayload>
+        }
+        createMany: {
+          args: Prisma.VentaItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.VentaItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaItemPayload>[]
+        }
+        delete: {
+          args: Prisma.VentaItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaItemPayload>
+        }
+        update: {
+          args: Prisma.VentaItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.VentaItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VentaItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.VentaItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.VentaItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VentaItemPayload>
+        }
+        aggregate: {
+          args: Prisma.VentaItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVentaItem>
+        }
+        groupBy: {
+          args: Prisma.VentaItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VentaItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VentaItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VentaItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    Gasto: {
+      payload: Prisma.$GastoPayload<ExtArgs>
+      fields: Prisma.GastoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GastoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GastoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GastoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GastoPayload>
+        }
+        findFirst: {
+          args: Prisma.GastoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GastoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GastoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GastoPayload>
+        }
+        findMany: {
+          args: Prisma.GastoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GastoPayload>[]
+        }
+        create: {
+          args: Prisma.GastoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GastoPayload>
+        }
+        createMany: {
+          args: Prisma.GastoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GastoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GastoPayload>[]
+        }
+        delete: {
+          args: Prisma.GastoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GastoPayload>
+        }
+        update: {
+          args: Prisma.GastoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GastoPayload>
+        }
+        deleteMany: {
+          args: Prisma.GastoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GastoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GastoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GastoPayload>[]
+        }
+        upsert: {
+          args: Prisma.GastoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GastoPayload>
+        }
+        aggregate: {
+          args: Prisma.GastoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGasto>
+        }
+        groupBy: {
+          args: Prisma.GastoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GastoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GastoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GastoCountAggregateOutputType> | number
         }
       }
     }
@@ -672,7 +822,6 @@ export const ClienteScalarFieldEnum = {
   rut: 'rut',
   nombre: 'nombre',
   telefonoWhatsapp: 'telefonoWhatsapp',
-  precioKiloActual: 'precioKiloActual',
   activo: 'activo',
   notas: 'notas',
   createdAt: 'createdAt',
@@ -682,31 +831,53 @@ export const ClienteScalarFieldEnum = {
 export type ClienteScalarFieldEnum = (typeof ClienteScalarFieldEnum)[keyof typeof ClienteScalarFieldEnum]
 
 
-export const MensajeChatScalarFieldEnum = {
+export const ProductoMaderaScalarFieldEnum = {
   id: 'id',
-  rol: 'rol',
-  contenido: 'contenido',
-  createdAt: 'createdAt'
+  tipo: 'tipo',
+  espesorPulg: 'espesorPulg',
+  anchoPulg: 'anchoPulg',
+  largoMetros: 'largoMetros',
+  precioUnit: 'precioUnit',
+  cantidad: 'cantidad',
+  activo: 'activo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
-export type MensajeChatScalarFieldEnum = (typeof MensajeChatScalarFieldEnum)[keyof typeof MensajeChatScalarFieldEnum]
+export type ProductoMaderaScalarFieldEnum = (typeof ProductoMaderaScalarFieldEnum)[keyof typeof ProductoMaderaScalarFieldEnum]
 
 
-export const ComprobanteScalarFieldEnum = {
+export const VentaScalarFieldEnum = {
   id: 'id',
   clienteId: 'clienteId',
-  folio: 'folio',
-  shortCode: 'shortCode',
-  kilos: 'kilos',
-  precioKilo: 'precioKilo',
   montoTotal: 'montoTotal',
-  observaciones: 'observaciones',
-  nombreArchivo: 'nombreArchivo',
-  storagePath: 'storagePath',
   createdAt: 'createdAt'
 } as const
 
-export type ComprobanteScalarFieldEnum = (typeof ComprobanteScalarFieldEnum)[keyof typeof ComprobanteScalarFieldEnum]
+export type VentaScalarFieldEnum = (typeof VentaScalarFieldEnum)[keyof typeof VentaScalarFieldEnum]
+
+
+export const VentaItemScalarFieldEnum = {
+  id: 'id',
+  ventaId: 'ventaId',
+  productoId: 'productoId',
+  cantidad: 'cantidad',
+  precioUnit: 'precioUnit',
+  subtotal: 'subtotal'
+} as const
+
+export type VentaItemScalarFieldEnum = (typeof VentaItemScalarFieldEnum)[keyof typeof VentaItemScalarFieldEnum]
+
+
+export const GastoScalarFieldEnum = {
+  id: 'id',
+  categoria: 'categoria',
+  descripcion: 'descripcion',
+  monto: 'monto',
+  createdAt: 'createdAt'
+} as const
+
+export type GastoScalarFieldEnum = (typeof GastoScalarFieldEnum)[keyof typeof GastoScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -754,20 +925,6 @@ export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
@@ -799,6 +956,20 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 /**
@@ -897,8 +1068,10 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   cliente?: Prisma.ClienteOmit
-  mensajeChat?: Prisma.MensajeChatOmit
-  comprobante?: Prisma.ComprobanteOmit
+  productoMadera?: Prisma.ProductoMaderaOmit
+  venta?: Prisma.VentaOmit
+  ventaItem?: Prisma.VentaItemOmit
+  gasto?: Prisma.GastoOmit
 }
 
 /* Types for Logging */

@@ -1,157 +1,79 @@
-# Frambuesas App Nube
+# Madera-Mark
 
-Aplicación web para gestionar clientes y generar comprobantes PDF de ventas/entregas de frambuesas.
+Aplicación web para la gestión administrativa de un aserradero (banco aserradero) que produce madera redimensionada y la vende a clientes. Reemplaza los cuadernos de papel: stock, ventas, gastos y resumen del mes, todo en la nube y accesible desde teléfono o computador.
 
 La app permite:
 
-- Registrar clientes con RUT, nombre, WhatsApp, precio por kilo y notas.
-- Editar y activar/desactivar clientes.
-- Generar comprobantes PDF por cliente.
-- Subir los PDFs a Supabase Storage.
-- Consultar historial de comprobantes por cliente y de forma global.
-- Compartir comprobantes mediante links cortos como `/c/[code]`.
+- Registrar y consultar el **stock de madera** (tipo, medidas y cantidad disponible).
+- Registrar **ventas** de varios productos a un cliente, descontando stock automáticamente.
+- Registrar **gastos** del negocio (insumos de máquinas, personal temporal).
+- Ver un **resumen del mes**: stock actual, ingresos, gastos y ganancia.
+- Gestionar la lista de **clientes** compradores.
+
+**Convención de medidas:** el espesor y el ancho de la madera van en **pulgadas** y el largo en **metros** (ej.: "2x5 pulgadas x 3,20 m"). **Ganancia** (P0) = suma de las ventas del período; los gastos se muestran aparte.
 
 ## Stack
 
-- Next.js 16
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- Prisma 7
-- PostgreSQL en Supabase
-- Supabase Storage
-- Vercel
+- Next.js 16 · React 19 · TypeScript · Tailwind CSS 4
+- Prisma 7 · PostgreSQL en Supabase
+- Desplegado en Vercel
 
 ## Requisitos
 
 - Node.js compatible con Next.js 16.
-- Cuenta/proyecto en Supabase.
+- Proyecto en Supabase (PostgreSQL).
 - Proyecto en Vercel conectado al repositorio.
 - Variables de entorno configuradas.
 
 ## Variables de entorno
 
-Copia el archivo de ejemplo:
+Copia el archivo de ejemplo y complétalo:
 
 ```bash
-cp .env.example .env
+cp .env.example .env.local
 ```
 
-Variables requeridas:
-
-```env
-DATABASE_URL="postgresql://..."
-NEXT_PUBLIC_SUPABASE_URL="https://xxxxx.supabase.co"
-SUPABASE_SERVICE_ROLE_KEY="..."
-SUPABASE_COMPROBANTES_BUCKET="comprobantes"
-NEXT_PUBLIC_APP_URL="http://localhost:3000"
-```
-
-Descripción:
-
-- `DATABASE_URL`: conexión PostgreSQL de Supabase usada por Prisma.
-- `NEXT_PUBLIC_SUPABASE_URL`: URL pública del proyecto Supabase.
-- `SUPABASE_SERVICE_ROLE_KEY`: clave secreta service role. Solo debe usarse del lado servidor.
-- `SUPABASE_COMPROBANTES_BUCKET`: nombre del bucket de Storage para PDFs. Por defecto: `comprobantes`.
-- `NEXT_PUBLIC_APP_URL`: URL pública de la aplicación. En producción debe ser tu URL de Vercel.
-
-Más detalle en [`docs/vercel-supabase-setup.md`](docs/vercel-supabase-setup.md).
+Requeridas: `DATABASE_URL`, `NEXT_PUBLIC_APP_URL`, `ADMIN_PASSWORD` (≥11 caracteres), `ADMIN_SESSION_SECRET` (≥32 caracteres). Opcional: `DATABASE_CA_CERT` (PEM de la CA de Supabase para validar TLS de verdad). Detalle en [`docs/vercel-supabase-setup.md`](docs/vercel-supabase-setup.md).
 
 ## Desarrollo local
 
-Instala dependencias:
-
 ```bash
-npm ci
-```
-
-Genera el cliente de Prisma:
-
-```bash
-npx prisma generate --schema prisma/schema.prisma
-```
-
-Ejecuta la app:
-
-```bash
-npm run dev
-```
-
-Abre:
-
-```text
-http://localhost:3000
+npm install                                          # instala dependencias y genera el cliente Prisma
+npx prisma migrate deploy                            # aplica las migraciones a tu base
+npm run dev                                          # http://localhost:3000
 ```
 
 ## Base de datos
 
-El esquema Prisma está en:
-
-```text
-prisma/schema.prisma
-```
-
-Modelos principales:
-
-- `Cliente`
-- `Comprobante`
-
-Para crear una migración inicial:
+El esquema está en `prisma/schema.prisma`. Modelos: `Cliente`, `ProductoMadera`, `Venta`, `VentaItem`, `Gasto`.
 
 ```bash
-npx prisma migrate dev --name init
+npx prisma migrate dev --name <nombre>   # crear + aplicar una migración local
+npx prisma migrate deploy                # aplicar migraciones (también en el build)
 ```
 
-Para aplicar migraciones en producción:
-
-```bash
-npx prisma migrate deploy
-```
-
-Si todavía no usas migraciones, revisa la guía completa en [`docs/vercel-supabase-setup.md`](docs/vercel-supabase-setup.md).
-
-## Supabase Storage
-
-La app espera un bucket de Storage llamado:
-
-```text
-comprobantes
-```
-
-Los PDFs se suben con rutas similares a:
-
-```text
-clientes/{clienteId}/{folio}.pdf
-```
-
-El bucket puede ser privado porque la app usa `SUPABASE_SERVICE_ROLE_KEY` desde servidor y genera signed URLs temporales para descargar o visualizar los PDFs.
+Las migraciones habilitan RLS y revocan privilegios a los roles `anon`/`authenticated`: las tablas solo se acceden desde el servidor vía Prisma con `DATABASE_URL`. Nunca expongas la base al cliente.
 
 ## Scripts
 
 ```bash
 npm run dev      # servidor local
 npm run lint     # ESLint
-npm run build    # Prisma generate + build de Next.js
+npm run build    # baseline-prisma + prisma generate + build de Next.js
 npm run start    # iniciar build de producción
 ```
 
+No hay suite de tests ni script de typecheck; usa `npx tsc --noEmit`. El `npm run build` completo corre `baseline-prisma`, que necesita `DATABASE_URL` en vivo; sin base, verifica con `npx tsc --noEmit` + `npx eslint` + `npx next build`.
+
+## Autenticación
+
+Acceso administrativo por **contraseña única** (los 2 usuarios la comparten), sin cuentas ni roles. La sesión se guarda en una cookie firmada (JWT, 12h). Configura `ADMIN_PASSWORD` y `ADMIN_SESSION_SECRET` en `.env.local` y en Vercel.
+
 ## Despliegue en Vercel
 
-1. Conecta este repositorio en Vercel.
-2. Configura las variables de entorno en Vercel.
-3. Asegúrate de que Supabase tenga las tablas y el bucket `comprobantes`.
-4. Ejecuta deploy.
-5. Define `NEXT_PUBLIC_APP_URL` con la URL final de producción.
+1. Conecta el repositorio en Vercel.
+2. Configura las variables de entorno.
+3. Asegúrate de que Supabase tenga la base creada (las migraciones se aplican en el build).
+4. Define `NEXT_PUBLIC_APP_URL` con la URL final de producción.
 
 Guía paso a paso: [`docs/vercel-supabase-setup.md`](docs/vercel-supabase-setup.md).
-
-## Seguridad
-
-Importante: actualmente las páginas principales de gestión no tienen autenticación propia. Antes de usar la app con datos reales en producción, considera protegerla con una de estas opciones:
-
-- Supabase Auth.
-- Middleware con contraseña.
-- Vercel Deployment Protection.
-- Autenticación con Google/email.
-
-Nunca subas archivos `.env` reales ni la `SUPABASE_SERVICE_ROLE_KEY` al repositorio.

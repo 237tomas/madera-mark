@@ -12,42 +12,73 @@ datasource db {
   provider = "postgresql"
 }
 
+// Cliente comprador del aserradero (a quien se le vende la madera).
 model Cliente {
-  id                 String   @id @default(cuid())
-  rut                String   @unique
-  nombre             String
-  telefonoWhatsapp   String
-  precioKiloActual   Int
-  activo             Boolean  @default(true)
-  notas              String?
-  comprobantes       Comprobante[]
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
+  id               String   @id @default(cuid())
+  rut              String   @unique
+  nombre           String
+  telefonoWhatsapp String
+  activo           Boolean  @default(true)
+  notas            String?
+  ventas           Venta[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 }
 
-// Historial del chatbot de consulta de datos (P2.1). Registro puro de
-// mensajes; el id autoincremental garantiza el orden exacto de la conversación.
-model MensajeChat {
-  id        Int      @id @default(autoincrement())
-  rol       String
-  contenido String
-  createdAt DateTime @default(now())
+// Producto de madera del catálogo/inventario. Medidas: espesor y ancho en
+// pulgadas, largo en metros (admite decimales, ej. 3.20). `cantidad` es el
+// stock disponible actual (saldo simple; ver design.md).
+model ProductoMadera {
+  id          String      @id @default(cuid())
+  tipo        String
+  espesorPulg Float
+  anchoPulg   Float
+  largoMetros Float
+  precioUnit  Int
+  cantidad    Int         @default(0)
+  activo      Boolean     @default(true)
+  ventaItems  VentaItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
 }
 
-model Comprobante {
-  id            String   @id @default(cuid())
-  clienteId     String
-  folio         String   @unique
-  shortCode     String?  @unique
-  kilos         Float
-  precioKilo    Int
-  montoTotal    Int
-  observaciones String?
-  nombreArchivo String
-  storagePath   String   @unique
-  createdAt     DateTime @default(now())
+// Venta a un cliente, compuesta por una o más líneas (VentaItem).
+model Venta {
+  id         String      @id @default(cuid())
+  clienteId  String
+  montoTotal Int
+  createdAt  DateTime    @default(now())
 
-  cliente Cliente @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  cliente Cliente     @relation(fields: [clienteId], references: [id])
+  items   VentaItem[]
 
+  @@index([createdAt])
   @@index([clienteId, createdAt])
+}
+
+// Línea de una venta: un producto, su cantidad y el precio unitario (snapshot).
+model VentaItem {
+  id         String @id @default(cuid())
+  ventaId    String
+  productoId String
+  cantidad   Int
+  precioUnit Int
+  subtotal   Int
+
+  venta    Venta          @relation(fields: [ventaId], references: [id], onDelete: Cascade)
+  producto ProductoMadera @relation(fields: [productoId], references: [id])
+
+  @@index([ventaId])
+  @@index([productoId])
+}
+
+// Gasto del negocio. `categoria`: "insumos" | "personal".
+model Gasto {
+  id          String   @id @default(cuid())
+  categoria   String
+  descripcion String
+  monto       Int
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
 }

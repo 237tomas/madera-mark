@@ -17,8 +17,9 @@ export const config = {
   matcher: [
     "/",
     "/clientes/:path*",
-    "/compras/:path*",
-    "/comprobantes/:path*",
-    "/flujo-caja/:path*",
+    "/stock/:path*",
+    "/ventas/:path*",
+    "/gastos/:path*",
+    "/resumen/:path*",
   ],
 };

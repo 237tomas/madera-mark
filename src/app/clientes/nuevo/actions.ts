@@ -14,10 +14,6 @@ const nuevoClienteSchema = z.object({
     .string()
     .trim()
     .min(1, "El teléfono WhatsApp es obligatorio."),
-  precioKiloActual: z.coerce
-    .number()
-    .int("El precio por kilo debe ser un número entero.")
-    .nonnegative("El precio por kilo no puede ser negativo."),
   activo: z.boolean(),
   notas: z
     .string()
@@ -32,7 +28,6 @@ export async function crearCliente(formData: FormData) {
     rut: formData.get("rut"),
     nombre: formData.get("nombre"),
     telefonoWhatsapp: formData.get("telefonoWhatsapp"),
-    precioKiloActual: formData.get("precioKiloActual"),
     activo: formData.get("activo") === "on",
     notas: formData.get("notas") ?? "",
   };

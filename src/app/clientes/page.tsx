@@ -2,18 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { hasDatabaseUrl, prisma } from "@/lib/prisma";
-import { formatCLP } from "@/lib/comprobante-ui";
 import { toggleClienteActivo } from "./actions";
 
 export const metadata: Metadata = {
   title: "Clientes",
-  description: "Listado de clientes registrados",
+  description: "Listado de clientes compradores",
 };
 
 export const dynamic = "force-dynamic";
 
 type ClientesPageProps = {
-  searchParams: Promise<{ ok?: string; error?: string }>;
+  searchParams: Promise<{ ok?: string; error?: string; q?: string }>;
 };
 
 function getMessage(
@@ -31,17 +30,32 @@ function getMessage(
   return null;
 }
 
+function normalizar(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .trim();
+}
+
 export default async function ClientesPage({ searchParams }: ClientesPageProps) {
   await requireAdmin();
 
-  const { ok, error } = await searchParams;
+  const { ok, error, q } = await searchParams;
   const message = getMessage(ok, error);
   const isDatabaseConfigured = hasDatabaseUrl();
   const clientes = isDatabaseConfigured
     ? await prisma.cliente.findMany({
-        orderBy: { createdAt: "desc" },
+        orderBy: { nombre: "asc" },
       })
     : [];
+
+  const consulta = normalizar(q ?? "");
+  const clientesFiltrados = consulta
+    ? clientes.filter((cliente) =>
+        normalizar(`${cliente.nombre} ${cliente.rut}`).includes(consulta),
+      )
+    : clientes;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-zinc-50 via-white to-zinc-100 px-4 py-10">
@@ -49,27 +63,21 @@ export default async function ClientesPage({ searchParams }: ClientesPageProps) 
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
-              Frambuesas App
+              Madera-Mark
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900">
               Clientes
             </h1>
             <p className="mt-2 text-sm text-zinc-600">
-              Revisa y gestiona tus clientes registrados.
+              Revisa y gestiona los clientes a los que les vendes madera.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
-              href="/compras"
-              className="inline-flex h-10 items-center rounded-full bg-rose-600 px-4 text-sm font-semibold text-white transition hover:bg-rose-700"
+              href="/ventas"
+              className="inline-flex h-10 items-center rounded-full bg-amber-700 px-4 text-sm font-semibold text-white transition hover:bg-amber-800"
             >
-              Nueva Compra
-            </Link>
-            <Link
-              href="/comprobantes"
-              className="inline-flex h-10 items-center rounded-full border border-rose-300 px-4 text-sm font-medium text-rose-700 transition hover:bg-rose-50"
-            >
-              Comprobantes global
+              Nueva venta
             </Link>
             <Link
               href="/"
@@ -79,7 +87,7 @@ export default async function ClientesPage({ searchParams }: ClientesPageProps) 
             </Link>
             <Link
               href="/clientes/nuevo"
-              className="inline-flex h-10 items-center rounded-full bg-rose-600 px-4 text-sm font-semibold text-white transition hover:bg-rose-700"
+              className="inline-flex h-10 items-center rounded-full bg-amber-700 px-4 text-sm font-semibold text-white transition hover:bg-amber-800"
             >
               Nuevo cliente
             </Link>
@@ -101,21 +109,55 @@ export default async function ClientesPage({ searchParams }: ClientesPageProps) 
         {!isDatabaseConfigured ? (
           <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
             Configura la variable de entorno <code>DATABASE_URL</code> para cargar los
-            clientes. Mientras no exista, esta vista se mostrara sin datos.
+            clientes. Mientras no exista, esta vista se mostrará sin datos.
           </div>
         ) : null}
 
-        {clientes.length === 0 ? (
+        <form className="mb-5 flex flex-wrap items-end gap-3">
+          <div className="grid gap-2">
+            <label htmlFor="q" className="text-sm font-semibold text-zinc-800">
+              Buscar por nombre o RUT
+            </label>
+            <input
+              id="q"
+              name="q"
+              type="search"
+              defaultValue={q ?? ""}
+              placeholder="Ej: José o 12.345.678-9"
+              className="h-11 w-72 max-w-full rounded-2xl border border-zinc-300 bg-white px-4 text-sm text-zinc-900 outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100"
+            />
+          </div>
+          <button
+            type="submit"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-zinc-900 px-6 text-sm font-semibold text-white transition hover:bg-zinc-800"
+          >
+            Buscar
+          </button>
+          {q ? (
+            <Link
+              href="/clientes"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-zinc-300 px-5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
+            >
+              Limpiar
+            </Link>
+          ) : null}
+        </form>
+
+        {clientesFiltrados.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-6 py-10 text-center">
             <p className="text-base font-medium text-zinc-700">
-              {isDatabaseConfigured
-                ? "Aun no hay clientes registrados."
-                : "La base de datos aun no esta configurada."}
+              {!isDatabaseConfigured
+                ? "La base de datos aún no está configurada."
+                : consulta
+                  ? "No hay clientes que coincidan con tu búsqueda."
+                  : "Aún no hay clientes registrados."}
             </p>
             <p className="mt-2 text-sm text-zinc-500">
-              {isDatabaseConfigured
-                ? "Crea el primero para comenzar a operar."
-                : "Cuando definas DATABASE_URL, aqui aparecera el listado."}
+              {!isDatabaseConfigured
+                ? "Cuando definas DATABASE_URL, aquí aparecerá el listado."
+                : consulta
+                  ? "Prueba con otro nombre o RUT."
+                  : "Crea el primero para comenzar a operar."}
             </p>
           </div>
         ) : (
@@ -133,9 +175,6 @@ export default async function ClientesPage({ searchParams }: ClientesPageProps) 
                     WhatsApp
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
-                    Precio/kg
-                  </th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
                     Estado
                   </th>
                   <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-zinc-500">
@@ -144,7 +183,7 @@ export default async function ClientesPage({ searchParams }: ClientesPageProps) 
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-100 bg-white">
-                {clientes.map((cliente) => (
+                {clientesFiltrados.map((cliente) => (
                   <tr key={cliente.id}>
                     <td className="px-4 py-3 text-sm text-zinc-800">{cliente.rut}</td>
                     <td className="px-4 py-3 text-sm font-medium text-zinc-900">
@@ -152,9 +191,6 @@ export default async function ClientesPage({ searchParams }: ClientesPageProps) 
                     </td>
                     <td className="px-4 py-3 text-sm text-zinc-700">
                       {cliente.telefonoWhatsapp}
-                    </td>
-                    <td className="px-4 py-3 text-sm text-zinc-700">
-                      {formatCLP(cliente.precioKiloActual)}
                     </td>
                     <td className="px-4 py-3 text-sm">
                       <span
@@ -169,12 +205,6 @@ export default async function ClientesPage({ searchParams }: ClientesPageProps) 
                     </td>
                     <td className="px-4 py-3 text-sm">
                       <div className="flex items-center justify-end gap-2">
-                        <Link
-                          href={`/clientes/${cliente.id}/comprobantes`}
-                          className="inline-flex h-9 items-center rounded-full border border-rose-300 px-4 text-xs font-semibold text-rose-700 transition hover:bg-rose-50"
-                        >
-                          Comprobantes
-                        </Link>
                         <Link
                           href={`/clientes/${cliente.id}/editar`}
                           className="inline-flex h-9 items-center rounded-full border border-zinc-300 px-4 text-xs font-semibold text-zinc-700 transition hover:bg-zinc-50"

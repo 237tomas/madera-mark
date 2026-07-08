@@ -52,8 +52,10 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Cliente: 'Cliente',
-  MensajeChat: 'MensajeChat',
-  Comprobante: 'Comprobante'
+  ProductoMadera: 'ProductoMadera',
+  Venta: 'Venta',
+  VentaItem: 'VentaItem',
+  Gasto: 'Gasto'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -77,7 +79,6 @@ export const ClienteScalarFieldEnum = {
   rut: 'rut',
   nombre: 'nombre',
   telefonoWhatsapp: 'telefonoWhatsapp',
-  precioKiloActual: 'precioKiloActual',
   activo: 'activo',
   notas: 'notas',
   createdAt: 'createdAt',
@@ -87,31 +88,53 @@ export const ClienteScalarFieldEnum = {
 export type ClienteScalarFieldEnum = (typeof ClienteScalarFieldEnum)[keyof typeof ClienteScalarFieldEnum]
 
 
-export const MensajeChatScalarFieldEnum = {
+export const ProductoMaderaScalarFieldEnum = {
   id: 'id',
-  rol: 'rol',
-  contenido: 'contenido',
-  createdAt: 'createdAt'
+  tipo: 'tipo',
+  espesorPulg: 'espesorPulg',
+  anchoPulg: 'anchoPulg',
+  largoMetros: 'largoMetros',
+  precioUnit: 'precioUnit',
+  cantidad: 'cantidad',
+  activo: 'activo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
-export type MensajeChatScalarFieldEnum = (typeof MensajeChatScalarFieldEnum)[keyof typeof MensajeChatScalarFieldEnum]
+export type ProductoMaderaScalarFieldEnum = (typeof ProductoMaderaScalarFieldEnum)[keyof typeof ProductoMaderaScalarFieldEnum]
 
 
-export const ComprobanteScalarFieldEnum = {
+export const VentaScalarFieldEnum = {
   id: 'id',
   clienteId: 'clienteId',
-  folio: 'folio',
-  shortCode: 'shortCode',
-  kilos: 'kilos',
-  precioKilo: 'precioKilo',
   montoTotal: 'montoTotal',
-  observaciones: 'observaciones',
-  nombreArchivo: 'nombreArchivo',
-  storagePath: 'storagePath',
   createdAt: 'createdAt'
 } as const
 
-export type ComprobanteScalarFieldEnum = (typeof ComprobanteScalarFieldEnum)[keyof typeof ComprobanteScalarFieldEnum]
+export type VentaScalarFieldEnum = (typeof VentaScalarFieldEnum)[keyof typeof VentaScalarFieldEnum]
+
+
+export const VentaItemScalarFieldEnum = {
+  id: 'id',
+  ventaId: 'ventaId',
+  productoId: 'productoId',
+  cantidad: 'cantidad',
+  precioUnit: 'precioUnit',
+  subtotal: 'subtotal'
+} as const
+
+export type VentaItemScalarFieldEnum = (typeof VentaItemScalarFieldEnum)[keyof typeof VentaItemScalarFieldEnum]
+
+
+export const GastoScalarFieldEnum = {
+  id: 'id',
+  categoria: 'categoria',
+  descripcion: 'descripcion',
+  monto: 'monto',
+  createdAt: 'createdAt'
+} as const
+
+export type GastoScalarFieldEnum = (typeof GastoScalarFieldEnum)[keyof typeof GastoScalarFieldEnum]
 
 
 export const SortOrder = {

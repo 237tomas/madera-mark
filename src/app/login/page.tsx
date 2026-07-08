@@ -36,14 +36,14 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-zinc-50 via-white to-zinc-100 px-4 py-10">
       <main className="w-full max-w-md rounded-3xl border border-zinc-200 bg-white p-6 shadow-xl shadow-zinc-200/70 sm:p-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
-          Frambuesas App
+        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-amber-700">
+          Madera-Mark
         </p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-900">
           Acceso administrador
         </h1>
         <p className="mt-3 text-sm text-zinc-600">
-          Ingresa la contraseña para gestionar clientes y comprobantes.
+          Ingresa la contraseña para gestionar el aserradero.
         </p>
 
         {errorMessage ? (
@@ -69,7 +69,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           </div>
           <button
             type="submit"
-            className="inline-flex h-12 items-center justify-center rounded-full bg-rose-600 px-6 text-sm font-semibold text-white transition hover:bg-rose-700"
+            className="inline-flex h-12 items-center justify-center rounded-full bg-amber-700 px-6 text-sm font-semibold text-white transition hover:bg-amber-800"
           >
             Ingresar
           </button>

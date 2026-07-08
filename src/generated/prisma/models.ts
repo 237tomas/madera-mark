@@ -9,6 +9,8 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Cliente'
-export type * from './models/MensajeChat'
-export type * from './models/Comprobante'
+export type * from './models/ProductoMadera'
+export type * from './models/Venta'
+export type * from './models/VentaItem'
+export type * from './models/Gasto'
 export type * from './commonInputTypes'

@@ -12,7 +12,6 @@ const editarClienteSchema = z.object({
   rut: z.string().trim().min(1),
   nombre: z.string().trim().min(1),
   telefonoWhatsapp: z.string().trim().min(1),
-  precioKiloActual: z.coerce.number().int().nonnegative(),
   activo: z.boolean(),
   notas: z
     .string()
@@ -28,7 +27,6 @@ export async function actualizarCliente(formData: FormData) {
     rut: formData.get("rut"),
     nombre: formData.get("nombre"),
     telefonoWhatsapp: formData.get("telefonoWhatsapp"),
-    precioKiloActual: formData.get("precioKiloActual"),
     activo: formData.get("activo") === "on",
     notas: formData.get("notas") ?? "",
   };
@@ -47,7 +45,6 @@ export async function actualizarCliente(formData: FormData) {
         rut: parsed.data.rut,
         nombre: parsed.data.nombre,
         telefonoWhatsapp: parsed.data.telefonoWhatsapp,
-        precioKiloActual: parsed.data.precioKiloActual,
         activo: parsed.data.activo,
         notas: parsed.data.notas,
       },
